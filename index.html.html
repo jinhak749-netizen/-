@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>빡쌤과학 - 2022 개정 통합과학2 개념 타파</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Black Han Sans for High Energy Styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        title: ['"Black Han Sans"', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        fire: '#ff4500'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .font-title {
+            font-family: 'Black Han Sans', sans-serif;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(255, 69, 0, 0.7); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navigation Header -->
+    <header class="w-full glass-card sticky top-0 z-50 px-4 py-3 border-b border-indigo-500/20 shadow-lg">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-indigo-600 flex items-center justify-center text-white font-title text-xl shadow-md border border-amber-300/30">
+                    빡
+                </div>
+                <div>
+                    <h1 class="font-title text-2xl tracking-wide bg-gradient-to-r from-amber-400 via-orange-300 to-indigo-300 bg-clip-text text-transparent">
+                        빡쌤과학
+                    </h1>
+                    <p class="text-[10px] text-indigo-300 font-semibold tracking-wider">2022 개정 통합과학2 개념 타파</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="soundToggleBtn" onclick="app.toggleSound()" class="p-2.5 rounded-lg glass-card hover:bg-slate-700/60 transition text-amber-400" title="음향 효과 켜기/끄기">
+                    <i class="fas fa-volume-up text-lg"></i>
+                </button>
+                <div id="userBadge" class="hidden items-center gap-2 bg-indigo-950/80 border border-indigo-500/40 px-3 py-1.5 rounded-full text-xs font-bold text-indigo-200">
+                    <i class="fas fa-user-graduate text-amber-400"></i>
+                    <span id="displayUserName">학생</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+
+        <!-- VIEW 1: HOME & PLAYER SETUP -->
+        <section id="viewHome" class="space-y-8 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-2xl p-6 md:p-8 text-center relative overflow-hidden border border-indigo-500/30 shadow-2xl">
+                <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-10 -top-10 w-48 h-48 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="inline-block px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-bold mb-4">
+                    🔥 헷갈리는 보기만 골라낸 4지선다 타파 퀴즈
+                </div>
+
+                <h2 class="font-title text-3xl md:text-5xl text-white tracking-tight mb-4 leading-tight">
+                    "개념 완벽 암기했냐? <br class="sm:hidden"><span class="text-amber-400">빡쌤</span>이 검증해준다!"
+                </h2>
+                <p class="text-slate-300 text-sm md:text-base max-w-2xl mx-auto mb-6">
+                    시험 문제지에서 너희를 낚는 2~3단어 핵심 키워드 선지! <br>
+                    정확하고 빠르게 풀어 상위권 랭킹에 도전하라!
+                </p>
+
+                <!-- Name Input Box -->
+                <div class="max-w-md mx-auto bg-slate-900/80 p-4 rounded-xl border border-indigo-500/40 shadow-inner">
+                    <label for="studentNameInput" class="block text-left text-xs font-bold text-indigo-300 mb-2">
+                        <i class="fas fa-id-card mr-1"></i> 학생 이름 (닉네임) 입력
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="studentNameInput" maxlength="10" placeholder="예: 과학왕홍길동" class="flex-1 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 font-bold">
+                        <button onclick="app.saveStudentName()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg transition shadow-md flex items-center gap-1">
+                            <span>등록</span>
+                            <i class="fas fa-check text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 text-left mt-2">
+                        * 동일한 이름으로 재도전 시 <strong class="text-amber-400">더 높은 점수/더 빠른 기록</strong>만 랭킹에 남아!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sub-unit Selection Grid -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-title text-xl md:text-2xl text-amber-300 flex items-center gap-2">
+                        <i class="fas fa-book-open text-orange-400"></i> 소단원 선택 (각 50문항)
+                    </h3>
+                    <div class="flex gap-2 text-xs font-semibold">
+                        <button onclick="app.filterMode('full')" id="btnModeFull" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white border border-indigo-400">전체 50문항</button>
+                        <button onclick="app.filterMode('quick')" id="btnModeQuick" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 hover:text-white">실전 10문항</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="unitCardGrid">
+                    <!-- Unit Cards Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Global Top Ranks Preview -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-700">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-title text-xl text-indigo-300 flex items-center gap-2">
+                        <i class="fas fa-trophy text-amber-400"></i> 명예의 전당 (소단원 통합 랭킹)
+                    </h3>
+                    <button onclick="app.showLeaderboardModal()" class="text-xs text-amber-400 hover:underline flex items-center gap-1 font-bold">
+                        전체 보기 <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div id="topRankPreviewList" class="space-y-2">
+                    <!-- Top ranks populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: QUIZ PLAY INTERFACE -->
+        <section id="viewQuiz" class="hidden space-y-6">
+            <!-- Top Status Bar -->
+            <div class="glass-card p-4 rounded-xl flex flex-wrap justify-between items-center gap-4 border border-indigo-500/30">
+                <div class="flex items-center gap-3">
+                    <button onclick="app.confirmQuitQuiz()" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-800 border border-slate-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div>
+                        <span id="quizSubunitTitle" class="text-xs font-bold text-indigo-300 block">1소단원: 산화와 환원</span>
+                        <h4 class="font-title text-lg text-amber-300" id="quizHeaderInfo">진행 중</h4>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Stopwatch -->
+                    <div class="bg-slate-900/90 px-3 py-1.5 rounded-lg border border-indigo-500/40 flex items-center gap-2">
+                        <i class="fas fa-stopwatch text-amber-400 animate-pulse"></i>
+                        <span id="quizTimer" class="font-mono font-bold text-lg text-amber-300">00:00.0</span>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400">문항 진행</span>
+                        <div class="text-sm font-bold text-white">
+                            <span id="currentQNum" class="text-amber-400 text-lg">1</span> / <span id="totalQNum">50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
+                <div id="quizProgressBar" class="bg-gradient-to-r from-amber-400 to-orange-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Teacher Avatar & Question Card -->
+            <div class="glass-card rounded-2xl p-6 md:p-8 border border-indigo-500/30 relative">
+                <!-- 빡쌤 Avatar Box -->
+                <div class="flex items-start gap-4 mb-6 pb-4 border-b border-slate-700/80">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex-shrink-0 flex items-center justify-center text-2xl font-title text-slate-900 border-2 border-amber-300 shadow-lg relative">
+                        빡
+                        <span id="mascotStatusDot" class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-slate-900"></span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-amber-400 mb-0.5" id="mascotTag">빡쌤의 핵심 검증</div>
+                        <p class="text-sm text-slate-300 font-medium" id="mascotComment font-bold">
+                            "지문에서 묻는 암기 포인트가 뭔지 찰나에 판단해봐!"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Question Title -->
+                <div class="mb-8">
+                    <span class="inline-block px-3 py-1 rounded-md bg-indigo-900/60 text-indigo-300 text-xs font-bold mb-2">
+                        [핵심 개념 Q<span id="qCardNum">1</span>]
+                    </span>
+                    <h3 id="questionText" class="text-xl md:text-2xl font-bold text-white leading-relaxed">
+                        질문 텍스트가 여기에 표시됩니다.
+                    </h3>
+                </div>
+
+                <!-- 4 Options Grid -->
+                <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                    <!-- Option Buttons Injected by JS -->
+                </div>
+
+                <!-- Explanation / Feedback Box (Hidden initially) -->
+                <div id="feedbackBox" class="hidden rounded-xl p-4 border transition-all duration-300">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="feedbackBadge" class="font-title text-sm px-2.5 py-0.5 rounded">정답!</span>
+                        <span id="feedbackTitle" class="font-bold text-sm">빡쌤의 한줄 정리</span>
+                    </div>
+                    <p id="feedbackText" class="text-xs md:text-sm text-slate-200 font-medium">해설 내용</p>
+                    <div class="mt-3 text-right">
+                        <button onclick="app.nextQuestion()" class="px-5 py-2 bg-gradient-to-r from-indigo-500 to-orange-500 text-white font-bold text-xs rounded-lg hover:brightness-110 shadow-lg">
+                            다음 문제 <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: QUIZ RESULT -->
+        <section id="viewResult" class="hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 md:p-8 text-center border border-amber-500/30 shadow-2xl relative overflow-hidden">
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-3">
+                    🏁 QUIZ COMPLETE
+                </div>
+                
+                <h2 class="font-title text-3xl md:text-4xl text-white mb-2" id="resultGradeTitle">
+                    1등급 완벽 정복!
+                </h2>
+                <p class="text-slate-300 text-sm mb-6" id="resultSubTitle">빡쌤이 인정하는 개념 천재!</p>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-8">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-semibold mb-1">최종 점수</div>
+                        <div class="font-title text-2xl text-amber-400"><span id="resScore">0</span>점</div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-semibold mb-1">정답 개수</div>
+                        <div class="font-title text-2xl text-emerald-400"><span id="resCorrect">0</span> / <span id="resTotal">50</span></div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-semibold mb-1">소요 시간</div>
+                        <div class="font-title text-2xl text-indigo-300" id="resTime">00:00</div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-semibold mb-1">내 랭킹 반영</div>
+                        <div class="font-title text-2xl text-orange-400" id="resRankStatus">NEW!</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="app.retryCurrentQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-title text-base hover:brightness-110 shadow-lg flex items-center gap-2">
+                        <i class="fas fa-redo"></i> 다시 도전하기
+                    </button>
+                    <button onclick="app.goHome()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-base border border-slate-700 flex items-center gap-2">
+                        <i class="fas fa-home"></i> 단원 선택으로
+                    </button>
+                    <button onclick="app.showLeaderboardModal()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base flex items-center gap-2 shadow-md">
+                        <i class="fas fa-trophy"></i> 전체 랭킹 확인
+                    </button>
+                </div>
+            </div>
+
+            <!-- Incorrect Questions Review List -->
+            <div id="reviewContainer" class="glass-card rounded-2xl p-6 border border-slate-700 hidden">
+                <h3 class="font-title text-lg text-rose-400 mb-4 flex items-center gap-2">
+                    <i class="fas fa-exclamation-circle"></i> 틀린 개념 오답 오답 노트
+                </h3>
+                <div id="reviewList" class="space-y-3">
+                    <!-- Review items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LEADERBOARD MODAL -->
+    <div id="leaderboardModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card w-full max-w-2xl rounded-2xl border border-indigo-500/40 p-6 space-y-4 max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-trophy text-amber-400 text-2xl"></i>
+                    <h3 class="font-title text-2xl text-white">소단원별 명예의 전당</h3>
+                </div>
+                <button onclick="app.closeLeaderboardModal()" class="text-slate-400 hover:text-white text-xl p-2">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Tab Selector for Leaderboard -->
+            <div class="flex gap-2 overflow-x-auto pb-2" id="leaderboardTabs">
+                <!-- Unit tabs injected JS -->
+            </div>
+
+            <!-- Leaderboard List -->
+            <div class="flex-1 overflow-y-auto pr-1">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-xs font-bold text-slate-400 border-b border-slate-800">
+                            <th class="py-2 px-3">순위</th>
+                            <th class="py-2 px-3">이름</th>
+                            <th class="py-2 px-3">점수</th>
+                            <th class="py-2 px-3">소요 시간</th>
+                            <th class="py-2 px-3">기록일</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardTableBody" class="divide-y divide-slate-800/60 text-sm">
+                        <!-- Rank rows injected JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-xs text-slate-400 text-center pt-2 border-t border-slate-800">
+                💡 상위 기록은 동일 학생 이름 기준 **가장 높은 점수 & 가장 빠르고 짧은 시간**만 자동 업데이트됩니다.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* 
+         * 2022 개정 교육과정 통합과학2 소단원별 핵심 개념 50문항 퀴즈 데이터베이스
+         * 선지는 2~3단어 이내로 직관적이고 헷갈리는 핵심 개념 위주로 구성.
+         */
+        const QUIZ_DATABASE = {
+            "u1": {
+                title: "1소단원: 산화와 환원",
+                desc: "산소와 전자의 이동, 산화수 변화 및 주변의 산화 환원 반응",
+                color: "from-orange-500 to-amber-500",
+                questions: [
+                    { q: "산화의 정의로 올바른 것을 고르시오.", opts: ["산소 얻음", "전자 얻음", "수소 얻음", "전하량 감소"], ans: 0, exp: "산화는 산소를 얻거나 전자를 잃는 반응입니다." },
+                    { q: "환원의 정의로 올바른 것을 고르시오.", opts: ["산소 잃음", "전자 잃음", "수소 잃음", "산화수 증가"], ans: 0, exp: "환원은 산소를 잃거나 전자를 얻는 반응입니다." },
+                    { q: "전자의 이동에 따른 환원의 정의는?", opts: ["전자 얻음", "전자 잃음", "산소 얻음", "양성자 얻음"], ans: 0, exp: "전자를 얻는 반응이 환원 반응입니다." },
+                    { q: "자신은 산화되면서 다른 물질을 환원시키는 물질은?", opts: ["환원제", "산화제", "중화제", "촉매제"], ans: 0, exp: "자신이 산화되는 물질을 '환원제'라고 합니다." },
+                    { q: "자신은 환원되면서 다른 물질을 산화시키는 물질은?", opts: ["산화제", "환원제", "산성 물질", "염기성 물질"], ans: 0, exp: "자신이 환원되는 물질을 '산화제'라고 합니다." },
+                    { q: "광합성 과정에서 이산화 탄소의 변화는?", opts: ["환원됨", "산화됨", "중화됨", "분해됨"], ans: 0, exp: "이산화 탄소는 포도당으로 환원됩니다." },
+                    { q: "세포 호흡 과정에서 포도당의 변화는?", opts: ["산화됨", "환원됨", "동화됨", "합성됨"], ans: 0, exp: "포도당은 산소와 반응하여 산화됩니다." },
+                    { q: "철이 녹슬 때 철의 상태 변화는?", opts: ["산화됨", "환원됨", "석출됨", "승화됨"], ans: 0, exp: "철이 산소와 결합하여 산화철이 되는 산화 반응입니다." },
+                    { q: "구리판을 겉불꽃에 넣었을 때 구리의 변화는?", opts: ["검은색 산화", "붉은색 환원", "푸른색 용해", "기체 발생"], ans: 0, exp: "구리가 산소와 반응하여 검은색 산화 구리(II)가 됩니다." },
+                    { q: "검은색 산화 구리를 속불꽃에 넣었을 때 변화는?", opts: ["붉은색 환원", "검은색 산화", "흰색 침전", "기체 수용"], ans: 0, exp: "산화 구리가 산소를 잃고 붉은색 구리로 환원됩니다." },
+                    { q: "질산 은 수용액에 구리선을 넣으면 일어나는 현상은?", opts: ["구리 산화", "은 산화", "수소 발생", "용액 무색화"], ans: 0, exp: "구리가 전자를 잃고 구리 이온으로 산화됩니다." },
+                    { q: "질산 은 수용액에 구리를 넣을 때 은 이온의 변화는?", opts: ["은 석출", "은 이온 증가", "산소 기체", "질산 산화"], ans: 0, exp: "은 이온이 전자를 얻어 은 결정으로 석출(환원)됩니다." },
+                    { q: "산화 환원 반응의 동시성이란?", opts: ["동시 발생", "순차 발생", "선택 발생", "단독 발생"], ans: 0, exp: "산화와 환원은 반드시 동시에 일어납니다." },
+                    { q: "화석 연료의 연소 반응에서 연료의 변화는?", opts: ["급격한 산화", "천천히 환원", "중화 반응", "열 흡수"], ans: 0, exp: "연소는 물질이 산소와 빠르게 반응하는 산화 반응입니다." },
+                    { q: "아연판을 묽은 염산에 넣을 때 아연의 변화는?", opts: ["전자 잃음", "전자 얻음", "산소 얻음", "수소 결합"], ans: 0, exp: "아연은 전자를 잃고 아연 이온(Zn2+)으로 산화됩니다." },
+                    { q: "아연과 염산 반응 시 발생하는 기체는?", opts: ["수소 기체", "산소 기체", "이산화 탄소", "염소 기체"], ans: 0, exp: "수소 이온이 전자를 얻어 수소 기체(H2)로 환원됩니다." },
+                    { q: "식품의 갈변 현상을 막기 위해 항산화제를 넣는 이유는?", opts: ["산화 방지", "환원 방지", "수분 제거", "중화 촉진"], ans: 0, exp: "항산화제 자신이 대신 산화되어 식품의 산화를 막습니다." },
+                    { q: "표백제가 옷의 때나 색소를 지우는 원리는?", opts: ["산화 환원", "중화 반응", "앙금 생성", "상태 변화"], ans: 0, exp: "색소 물질을 산화시키거나 환원시켜 색을 없앱니다." },
+                    { q: "철의 부식을 막기 위해 아연을 도금하는 방법은?", opts: ["음극화 보호", "양극화 피복", "산화제 첨가", "환원제 제거"], ans: 0, exp: "아연이 철보다 먼저 산화되어 철을 보호합니다." },
+                    { q: "용광로에서 철광석(Fe2O3)을 철(Fe)로 만드는 과정은?", opts: ["철의 환원", "철의 산화", "철의 중화", "철의 연소"], ans: 0, exp: "철광석에서 산소를 제거하여 순수한 철을 얻는 환원 과정입니다." },
+                    { q: "용광로에서 일산화 탄소(CO)의 역할은?", opts: ["환원제", "산화제", "촉매", "용매"], ans: 0, exp: "일산화 탄소는 자신이 이산화 탄소로 산화되면서 철광석을 환원시킵니다." },
+                    { q: "메테인(CH4)이 연소하여 이산화 탄소가 될 때 탄소의 변화는?", opts: ["산화됨", "환원됨", "중화됨", "석출됨"], ans: 0, exp: "탄소가 수소를 잃고 산소를 얻으므로 산화됩니다." },
+                    { q: "과산화 수소가 소독약으로 쓰일 때 균을 죽이는 원리는?", opts: ["강한 산화력", "강한 환원력", "중화 작용", "탈수 작용"], ans: 0, exp: "과산화 수소가 산화작용을 일으켜 세균의 세포막을 파괴합니다." },
+                    { q: "다음 중 산화 환원 반응이 아닌 것은?", opts: ["중화 반응", "연소 반응", "광합성", "철의 부식"], ans: 0, exp: "산과 염기의 중화 반응은 전자의 이동이 없어 산화 환원이 아닙니다." },
+                    { q: "마그네슘 리본을 불붙였을 때 마그네슘의 변화는?", opts: ["산소 결합", "산소 방출", "전자 얻음", "수소 얻음"], ans: 0, exp: "마그네슘이 산소와 결합하여 산화 마그네슘이 됩니다." },
+                    { q: "산화 구리와 탄소 가루를 함께 가열할 때 탄소의 역할은?", opts: ["환원제", "산화제", "생성물", "촉매"], ans: 0, exp: "탄소 가루는 산화 구리의 산소를 빼앗아 가므로 환원제입니다." },
+                    { q: "산화 구리와 탄소 가루 반응 후 석회수가 뿌옇게 흐려지는 이유는?", opts: ["CO2 발생", "O2 발생", "H2 발생", "NH3 발생"], ans: 0, exp: "탄소가 산화되어 이산화 탄소(CO2) 기체가 발생했기 때문입니다." },
+                    { q: "불꽃놀이에서 금속 가루가 빛을 내며 타는 반응은?", opts: ["산화 반응", "환원 반응", "중화 반응", "열분해"], ans: 0, exp: "금속 가루가 산소와 급격히 반응하는 연소(산화) 반응입니다." },
+                    { q: "표백제 성분 중 하이포아염소산 나트륨의 주요 작용은?", opts: ["산화 작용", "환원 작용", "중화 작용", "탈수 작용"], ans: 0, exp: "강한 산화력으로 색소 단백질을 파괴합니다." },
+                    { q: "드라이아이스 속에서 마그네슘이 탈 때 이산화 탄소의 변화는?", opts: ["환원됨", "산화됨", "중화됨", "유지됨"], ans: 0, exp: "이산화 탄소가 산소를 잃고 탄소로 환원됩니다." },
+                    { q: "다음 중 전자를 잃기 가장 쉬운 반응 유형은?", opts: ["산화 반응", "환원 반응", "앙금 생성", "중화 반응"], ans: 0, exp: "산화 반응은 물질이 전자를 잃는 과정입니다." },
+                    { q: "반딧불이의 비눗방울 빛 발광 반응의 본질은?", opts: ["산화 반응", "환원 반응", "중화 반응", "핵반응"], ans: 0, exp: "루시페린 물질이 산소와 산화되면서 빛을 냅니다." },
+                    { q: "철관 옆에 마그네슘 덩어리를 연결하여 부식을 막는 원리는?", opts: ["음극화 보호", "표면 피복", "산화 촉진", "중화 보호"], ans: 0, exp: "마그네슘이 철보다 먼저 산화되어 철의 부식을 방지합니다." },
+                    { q: "전기 도금에서 도금할 물체를 연결하는 극은?", opts: ["음극(-)", "양극(+)", "무극", "상관없음"], ans: 0, exp: "음극에서 금속 이온이 전자를 얻어 환원 및 석출됩니다." },
+                    { q: "화학 전지에서 음극(-)에서 일어나는 반응은?", opts: ["산화 반응", "환원 반응", "중화 반응", "앙금 반응"], ans: 0, exp: "화학 전지의 음극에서는 전자를 잃는 산화 반응이 일어납니다." },
+                    { q: "화학 전지에서 양극(+)에서 일어나는 반응은?", opts: ["환원 반응", "산화 반응", "중화 반응", "분해 반응"], ans: 0, exp: "양극에서는 전자가 들어와 전자를 얻는 환원 반응이 일어납니다." },
+                    { q: "질산 은 수용액에 구리를 넣으면 수용액의 색깔 변화는?", opts: ["푸른색 변화", "무색 변화", "붉은색 변화", "노란색 변화"], ans: 0, exp: "구리 이온(Cu2+)이 생겨 수용액이 푸른색으로 변합니다." },
+                    { q: "구리선 표면에 석출되는 은의 색깔은?", opts: ["은백색", "검은색", "붉은색", "노란색"], ans: 0, exp: "은 이온이 환원되어 은백색의 은 결정이 석출됩니다." },
+                    { q: "산소와 전자의 이동 중 항상 일관되게 적용되는 정의는?", opts: ["전자의 이동", "산소의 이동", "질량의 이동", "부피의 이동"], ans: 0, exp: "산소가 이동하지 않는 반응도 전자의 이동으로 산화 환원을 설명할 수 있습니다." },
+                    { q: "소독약 povidone-iodine(빨간약)의 세균 파괴 원리는?", opts: ["강한 산화력", "강한 알칼리", "강한 산성", "삼투압"], ans: 0, exp: "아이오딘의 강한 산화력으로 균의 단백질을 변성시킵니다." },
+                    { q: "깎아놓은 사과 표면이 붉게 변하는 이유?", opts: ["효소적 산화", "중화 반응", "수분 증발", "광합성"], ans: 0, exp: "사과의 페놀 화합물이 공기 중 산소와 반응하여 산화됩니다." },
+                    { q: "비타민 C가 체내에서 항산화 작용을 하는 원리는?", opts: ["대신 산화됨", "대신 환원됨", "산성 저하", "효소 파괴"], ans: 0, exp: "비타민 C가 활성산소 대신 산화되어 세포 손상을 막습니다." },
+                    { q: "알루미늄 캔이 철 캔보다 녹슬지 않는 것처럼 보이는 이유는?", opts: ["치밀한 산화막", "전자 없음", "산소 비활성", "환원 불가능"], ans: 0, exp: "표면에 치밀한 산화 알루미늄 피막이 생겨 내부를 보호합니다." },
+                    { q: "손난로가 열을 내는 화학 반응의 종류는?", opts: ["철의 산화", "철의 환원", "중화 반응", "열분해"], ans: 0, exp: "철 가루가 산소와 빠르게 산화하면서 방출하는 열을 이용합니다." },
+                    { q: "화석 연료의 연소 시 생성되는 공통 생산물은?", opts: ["CO2와 H2O", "O2와 H2", "N2와 CO", "NH3와 H2O"], ans: 0, exp: "탄화수소가 산화되면 이산화 탄소와 물이 형성됩니다." },
+                    { q: "이산화 황(SO2)이 환원제로 쓰일 때 자신은 무엇이 되는가?", opts: ["삼산화 황", "황 이온", "수소화 황", "황산 이온"], ans: 0, exp: "SO2는 산소를 더 얻어 삼산화 황(SO3) 등으로 산화됩니다." },
+                    { q: "전해질 수용액에서 이산화 탄소를 불어넣으면 일어나는 변화는?", opts: ["탄산 형성", "환원 반응", "강염기화", "금속 석출"], ans: 0, exp: "이산화 탄소가 물에 녹아 탄산이 됩니다." },
+                    { q: "광합성과 호흡은 지구 생명체 유지에 필수적인 무슨 반응인가?", opts: ["산화 환원", "중화 반응", "앙금 반응", "핵융합"], ans: 0, exp: "에너지 변환을 담당하는 대표적인 산화 환원 반응입니다." },
+                    { q: "다음 중 환원제에 대한 설명으로 옳은 것은?", opts: ["전자 내어줌", "전자 받아옴", "산소 받아옴X", "자신은 환원"], ans: 0, exp: "환원제는 다른 물질을 환원시키기 위해 자신은 전자를 잃고 산화됩니다." },
+                    { q: "빡쌤이 강조하는 산화 환원의 핵심 판별법은?", opts: ["전자/산소 이동", "질량 보존", "부피 변화", "색깔 변화만"], ans: 0, exp: "산소의 결합/분리 및 전자의 잃음/얻음을 확인하는 것입니다!" }
+                ]
+            },
+            "u2": {
+                title: "2소단원: 산과 염기, 중화 반응",
+                desc: "수소 이온과 수산화 이온, 지시약의 색 변화 및 중화열과 중화점",
+                color: "from-indigo-500 to-purple-600",
+                questions: [
+                    { q: "산(Acid)이 수용액에서 공통으로 내놓는 이온은?", opts: ["수소 이온(H+)", "수산화 이온(OH-)", "나트륨 이온", "염화 이온"], ans: 0, exp: "산은 수용액에서 수소 이온(H+)을 내놓는 물질입니다." },
+                    { q: "염기(Base)가 수용액에서 공통으로 내놓는 이온은?", opts: ["수산화 이온(OH-)", "수소 이온(H+)", "옥소늄 이온", "암모늄 이온"], ans: 0, exp: "염기는 수용액에서 수산화 이온(OH-)을 내놓는 물질입니다." },
+                    { q: "산성 수용액에 금속 마그네슘을 넣었을 때 발생 기체는?", opts: ["수소 기체", "산소 기체", "이산화 탄소", "암모니아"], ans: 0, exp: "산은 활성 금속과 반응하여 수소 기체를 발생시킵니다." },
+                    { q: "산성 수용액에 달걀 껍데기(CaCO3)를 넣었을 때 발생 기체는?", opts: ["이산화 탄소", "수소 기체", "산소 기체", "질소 기체"], ans: 0, exp: "탄산 칼슘과 산이 반응하면 이산화 탄소 기체가 발생합니다." },
+                    { q: "염기성 수용액의 대표적인 촉감적 특징은?", opts: ["미끈거림", "자극성 자극", "Sticky 끈적임", "거칠거칠함"], ans: 0, exp: "염기성은 단백질을 녹이는 성질이 있어 손에 닿으면 미끈거립니다." },
+                    { q: "페놀프탈레인 용액을 염기성 수용액에 떨어뜨릴 때 색깔은?", opts: ["붉은색", "무색", "노란색", "푸른색"], ans: 0, exp: "페놀프탈레인은 염기성에서만 붉은색으로 변합니다." },
+                    { q: "BTB 용액이 산성, 중성, 염기성에서 나타내는 색깔 순서는?", opts: ["노란-초록-푸른", "붉은-무색-푸른", "무색-노란-붉은", "푸른-초록-노란"], ans: 0, exp: "BTB 용액은 산성(노랑), 중성(초록), 염기성(파랑)입니다." },
+                    { q: "메틸 오렌지 지시약이 산성 수용액에서 나타내는 색은?", opts: ["붉은색", "노란색", "무색", "보라색"], ans: 0, exp: "메틸 오렌지는 강산성에서 붉은색을 띱니다." },
+                    { q: "pH 값이 7보다 작을 때 수용액의 액성은?", opts: ["산성", "중성", "염기성", "강염기성"], ans: 0, exp: "pH < 7 은 산성, pH = 7 은 중성, pH > 7 은 염기성입니다." },
+                    { q: "pH 3인 수용액은 pH 5인 수용액보다 H+ 농도가 몇 배 높은가?", opts: ["100배", "2배", "10배", "1000배"], ans: 0, exp: "pH가 1 낮아질 때마다 수소 이온 농도는 10배씩 높아집니다." },
+                    { q: "중화 반응의 알짜 이온 방정식은?", opts: ["H+ + OH- -> H2O", "Na+ + Cl- -> NaCl", "H+ + Cl- -> HCl", "OH- + Na+ -> NaOH"], ans: 0, exp: "산의 H+와 염기의 OH-가 1:1 반응하여 물(H2O)을 형성합니다." },
+                    { q: "중화 반응이 일어날 때 발생하는 열을 무엇이라 하는가?", opts: ["중화열", "반응열", "융해열", "연소열"], ans: 0, exp: "산과 염기가 반응하여 물이 생길 때 방출되는 열이 중화열입니다." },
+                    { q: "중화점이 도달했을 때 혼합 수용액의 온도 변화는?", opts: ["최고 온도", "최저 온도", "온도 일정", "급격 하강"], ans: 0, exp: "중화 반응이 가장 많이 일어난 중화점에서 혼합액의 온도가 가장 높습니다." },
+                    { q: "중화 반응 결과 생성되는 물 이외의 물질을 통칭하는 말은?", opts: ["염(Salt)", "산성기", "염기기", "앙금"], ans: 0, exp: "산의 음이온과 염기의 양이온이 결합하여 생성되는 물질을 염이라 합니다." },
+                    { q: "위산 과다 시 복용하는 제산제의 성분 액성은?", opts: ["약염기성", "강산성", "중성", "강염기성"], ans: 0, exp: "위산(HCl)을 중화하기 위해 자극이 적은 약염기성 물질을 사용합니다." },
+                    { q: "벌에 쏘였을 때 묽은 암모니아수를 바르는 원리는?", opts: ["중화 반응", "산화 반응", "상태 변화", "소독 작용"], ans: 0, exp: "벌독의 산성 성분을 염기성 암모니아수로 중화시킵니다." },
+                    { q: "생선 회에 레몬즙을 뿌리는 화학적 이유는?", opts: ["비린내 중화", "산화 방지", "단백질 합성", "수분 증발"], ans: 0, exp: "생선 비린내 원인 물질(염기성)을 레몬즙(산성)으로 중화합니다." },
+                    { q: "산성비로 산성화된 토양에 석회 가루(Ca(OH)2)를 뿌리는 이유는?", opts: ["토양 중화", "비료 공급", "수분 유지", "잡초 제거"], ans: 0, exp: "염기성인 석회 가루가 산성화된 토양을 중화시켜 복원합니다." },
+                    { q: "염산(HCl)과 수산화 나트륨(NaOH)이 완전히 중화될 때 이온 수비는?", opts: ["H+ : OH- = 1:1", "1:2", "2:1", "상관없음"], ans: 0, exp: "수소 이온과 수산화 이온은 1:1 개수비로 정확히 반응합니다." },
+                    { q: "다음 중 강산에 해당하는 물질은?", opts: ["염산(HCl)", "아세트산", "탄산", "레몬산"], ans: 0, exp: "염산, 질산, 황산은 물에서 대부분 이온화하는 강산입니다." },
+                    { q: "다음 중 약염기에 해당하는 물질은?", opts: ["암모니아(NH3)", "수산화 나트륨", "수산화 칼륨", "수산화 바륨"], ans: 0, exp: "암모니아는 물에 녹아 일부만 이온화하는 약염기입니다." },
+                    { q: "김치가 쉰 맛을 낼 때 식소다(탄산수소나트륨)를 넣는 원리는?", opts: ["중화 반응", "산화 반응", "발효 촉진", "염전 현상"], ans: 0, exp: "쉰 김치의 산성 물질을 염기성인 식소다가 중화시킵니다." },
+                    { q: "중화 반응에서 반응에 직접 참여하지 않는 이온을 무엇이라 하는가?", opts: ["구경꾼 이온", "알짜 이온", "촉매 이온", "착이온"], ans: 0, exp: "반응 전후에 형태 변화 없이 존재하는 이온을 구경꾼 이온이라 합니다." },
+                    { q: "염산과 수산화 나트륨 반응 시 구경꾼 이온 종류는?", opts: ["Na+, Cl-", "H+, OH-", "Na+, H+", "Cl-, OH-"], ans: 0, exp: "Na+와 Cl-는 반응에 참여하지 않는 구경꾼 이온입니다." },
+                    { q: "산성 수용액에서 전류가 흐르는 이유는?", opts: ["이온 존재", "전자 이동", "분자 운동", "중성자 이동"], ans: 0, exp: "산이 물에 녹아 이온(H+, 음이온)으로 존재하므로 전해질입니다." },
+                    { q: "다음 중 염기성 물질이 아닌 것은?", opts: ["식초", "비누", "하수구 세제", "제산제"], ans: 0, exp: "식초는 아세트산이 들어있는 산성 물질입니다." },
+                    { q: "페놀프탈레인을 떨어뜨렸을 때 색 변화가 없는 수용액의 액성은?", opts: ["산성 또는 중성", "염기성만", "강염기성", "중성만"], ans: 0, exp: "페놀프탈레인은 산성과 중성에서 모두 무색입니다." },
+                    { q: "수용액의 H+ 농도가 높을수록 pH 값은 어떻게 되는가?", opts: ["작아진다", "커진다", "변함없다", "0이 된다"], ans: 0, exp: "수소 이온 농도가 높을수록 산성이 강해지며 pH 값은 낮아집니다." },
+                    { q: "산과 금속이 반응할 때 발생하는 수소 기체를 확인하는 방법은?", opts: ["불꽃 대기(팝 소리)", "석회수 통과", "냄새 맡기", "색깔 관찰"], ans: 0, exp: "수소 기체는 불꽃을 대면 '팝' 소리를 내며 잘 탑니다." },
+                    { q: "탄산 칼슘과 산이 반응할 때 발생하는 이산화 탄소 확인법은?", opts: ["석회수 뿌옇게", "꺼져가는 촛불 불꽃", "불꽃 팝 소리", "냄새 확인"], ans: 0, exp: "이산화 탄소 기체는 석회수를 뿌옇게 흐리게 만듭니다." },
+                    { q: "온도가 같은 같은 부피의 강산과 강염기를 혼합했을 때 최고 온도가 되는 지점은?", opts: ["완전 중화점", "산 과포화점", "염기 과포화점", "시작 지점"], ans: 0, exp: "반응한 H+와 OH-의 양이 최대일 때 생성된 중화열이 가장 큽니다." },
+                    { q: "하수구 세정제에 수산화 나트륨이 쓰이는 이유는?", opts: ["단백질 녹임", "산성 생성", "금속 부식 방지", "향기 방출"], ans: 0, exp: "수산화 나트륨(강염기)은 머리카락 등 단백질 오염물을 녹입니다." },
+                    { q: "아세트산(CH3COOH)이 물에 녹으면 수소 이온은 몇 개 방출되는가?", opts: ["1개", "4개", "3개", "0개"], ans: 0, exp: "카복실기(-COOH)의 H 1개만 이온화되어 H+가 됩니다." },
+                    { q: "다음 중 2가 산에 해당하는 것은?", opts: ["황산(H2SO4)", "염산(HCl)", "질산(HNO3)", "아세트산"], ans: 0, exp: "황산은 분자 1개당 H+ 이온 2개를 내놓을 수 있는 2가 산입니다." },
+                    { q: "다음 중 2가 염기에 해당하는 것은?", opts: ["수산화 칼슘(Ca(OH)2)", "수산화 나트륨", "수산화 칼륨", "암모니아"], ans: 0, exp: "Ca(OH)2는 화학식 단위당 2개의 OH-를 내놓습니다." },
+                    { q: "중화 적정 시 지시약의 색 변화가 급격히 일어나는 지점은?", opts: ["중화점 근처", "반응 시작 시", "산성 과다 시", "가열 직후"], ans: 0, exp: "중화점 근처에서 pH가 급격하게 바뀌므로 지시약 색이 변합니다." },
+                    { q: "천연 지시약으로 사용할 수 있는 식물성 재료는?", opts: ["붉은 양배추", "시금치", "당근", "콩나물"], ans: 0, exp: "붉은 양배추, 안토시아닌 색소 함유 식물은 액성에 따라 색이 변합니다." },
+                    { q: "수산화 나트륨 수용액을 공기 중에 오래 두면 안 되는 이유는?", opts: ["CO2 흡수 중화", "O2와 반응 폭발", "수분 증발 고체화", "빛 받아 분해"], ans: 0, exp: "공기 중의 이산화 탄소를 흡수하여 반응하므로 밀봉해야 합니다." },
+                    { q: "다음 중 산성 식품에 해당하는 것은?", opts: ["레몬, 식초", "미역, 감자", "석회수", "비누"], ans: 0, exp: "레몬(시트르산), 식초(아세트산)는 산성을 띱니다." },
+                    { q: "중화 반응에서 혼합 후 이온 수 총합이 가장 적어지는 지점(1가산+1가염기)?", opts: ["중화점", "시작점", "산 과량점", "염기 과량점"], ans: 0, exp: "H+와 OH-가 결합해 물이 되므로 이온의 수가 감소합니다." },
+                    { q: "과산화 수소 소독과 산-염기 반응은 관계가 있는가?", opts: ["관계없음(산화환원)", "완전 동일", "중화 반응임", "앙금 반응임"], ans: 0, exp: "과산화 수소 소독은 산화 환원 반응이며 중화 반응이 아닙니다." },
+                    { q: "이산화 탄소 기체가 물에 녹았을 때 수용액의 액성은?", opts: ["약산성", "강염기성", "중성", "강산성"], ans: 0, exp: "CO2 + H2O -> H2CO3(탄산)이 형성되어 약산성을 띱니다." },
+                    { q: "이산화 황(SO2) 기체가 비에 녹아 내리는 현상은?", opts: ["산성비", "알칼리비", "황사비", "중성비"], ans: 0, exp: "SO2가 물에 녹으면 아황산/황산이 되어 pH 5.6 미만의 산성비가 됩니다." },
+                    { q: "위액의 주요 산성 성분은?", opts: ["염산(HCl)", "황산", "아세트산", "탄산"], ans: 0, exp: "위액에는 강산인 염산(HCl)이 포함되어 단백질 분해를 돕습니다." },
+                    { q: "수산화 나트륨 고체를 물에 녹일 때 온도 변화는?", opts: ["온도 상승(발열)", "온도 하강(흡열)", "온도 변함없음", "비등점 하강"], ans: 0, exp: "수산화 나트륨의 용해 반응은 열을 방출하는 발열 과정입니다." },
+                    { q: "산과 염기가 반응하면 항상 생성되는 물질은?", opts: ["물(H2O)", "수소 기체", "이산화 탄소", "산소 기체"], ans: 0, exp: "H+와 OH-가 결합하여 항상 물(H2O)이 형성됩니다." },
+                    { q: "염산 10mL에 NaOH를 조금씩 넣을 때 Na+ 이온 수의 변화는?", opts: ["지속 증가", "감소 후 증가", "일정 유지", "지속 감소"], ans: 0, exp: "구경꾼 이온인 Na+는 넣어주는 만큼 계속 늘어납니다." },
+                    { q: "염산 10mL에 NaOH를 조금씩 넣을 때 Cl- 이온 수의 변화는?", opts: ["일정 유지", "지속 증가", "지속 감소", "0으로 감소"], ans: 0, exp: "구경꾼 이온인 Cl-는 처음에 들어있던 양 그대로 유지됩니다." },
+                    { q: "중화점에서 혼합 수용액에 존재하지 않는 이온(완전 중화시)은?", opts: ["H+와 OH-", "Na+와 Cl-", "모든 이온", "구경꾼 이온"], ans: 0, exp: "H+와 OH-는 모두 반응하여 극미량을 제외하고 거의 존재하지 않습니다." },
+                    { q: "빡쌤이 전하는 중화 반응 꿀팁은?", opts: ["H+와 OH- 1:1 결합", "무조건 폭발", "색 변화 없음", "열 흡수만 발생"], ans: 0, exp: "수소 이온과 수산화 이온이 1:1로 만나 물과 열을 만든다는 점!" }
+                ]
+            },
+            "u3": {
+                title: "3소단원: 생물 다양성과 진화",
+                desc: "유전적/종/생태계 다양성, 자연선택설과 생물의 진화 및 보전",
+                color: "from-emerald-500 to-teal-600",
+                questions: [
+                    { q: "생물 다양성의 3가지 수준에 해당하지 않는 것은?", opts: ["개체 다양성", "유전적 다양성", "종 다양성", "생태계 다양성"], ans: 0, exp: "생물 다양성은 유전적, 종, 생태계 다양성 3가지 수준으로 구분됩니다." },
+                    { q: "같은 종의 무당벌레 겉모습 문양이 서로 다른 것은 어느 다양성인가?", opts: ["유전적 다양성", "종 다양성", "생태계 다양성", "환경 다양성"], ans: 0, exp: "같은 생물종 내 개체 간 형질 차이는 유전적 다양성 때문입니다." },
+                    { q: "한 지역에 살고 있는 생물 종의 운집 정도와 균등도를 뜻하는 것은?", opts: ["종 다양성", "유전적 다양성", "생태계 다양성", "분류 다양성"], ans: 0, exp: "종의 수가 많고 분포 비율이 균등할수록 종 다양성이 높습니다." },
+                    { q: "갯벌, 열대 우림, 삼림, 삼각주 등 서식지의 다양한 정도는?", opts: ["생태계 다양성", "종 다양성", "유전적 다양성", "개체군 다양성"], ans: 0, exp: "다양한 서식지와 환경을 포함하는 것은 생태계 다양성입니다." },
+                    { q: "전염병이 도질 때 유전적 다양성이 높은 무리의 특징은?", opts: ["생존 확률 높음", "전멸 위험 증가", "변이 감소", "진화 중단"], ans: 0, exp: "유전적 다양성이 높으면 환경 변화나 질병에 살아남는 개체가 존재합니다." },
+                    { q: "씨가 없는 바나나가 전염병에 취약하여 멸종 위기에 처한 이유는?", opts: ["유전적 다양성 낮음", "종 다양성 너무 높음", "생태계 단절", "자연선택 과다"], ans: 0, exp: "단일 유전자로 복제 생산되어 유전적 다양성이 극히 낮기 때문입니다." },
+                    { q: "다윈이 주창한 생물 진화의 핵심 원리는?", opts: ["자연선택설", "용불용설", "격리설", "돌연변이설"], ans: 0, exp: "환경에 적합한 변이를 가진 개체가 더 많이 살아남는 자연선택설입니다." },
+                    { q: "자연선택이 일어나기 위한 전제 조건으로 올바른 것은?", opts: ["과잉생산과 변이", "용불용 유전", "완벽한 환경", "개체수 감소"], ans: 0, exp: "먹이보다 많은 개체 태어남(과잉생산)과 개체 간 차이(변이)가 필수입니다." },
+                    { q: "라마르크의 용불용설이 현대 진화론에서 부정된 이유는?", opts: ["획득 형질 미유전", "변이 없음", "자연선택 오류", "생식세포 무변화"], ans: 0, exp: "후천적으로 얻은 획득 형질은 자손에게 유전되지 않습니다." },
+                    { q: "갈라파고스 군도 핀치새의 베어먹는 모형 차이의 원인은?", opts: ["먹이 종류 다름", "기온 차이만", "천적의 색깔", "인공 교배"], ans: 0, exp: "섬마다 이용 가능한 먹이 종류에 따라 자연선택이 진행되었습니다." },
+                    { q: "항생제를 지속적으로 쓸 때 항생제 내성 세균이 늘어나는 원리는?", opts: ["자연선택 과정", "용불용 효과", "생태계 파괴", "획득 형질"], ans: 0, exp: "우연히 내성을 가진 변이 세균이 살아남아 번성하는 자연선택입니다." },
+                    { q: "남아프리카의 낫 모양 적혈구 빈혈증 유전자가 유지되는 이유는?", opts: ["말라리아 예방", "고혈압 예방", "당뇨 예방", "빈혈 치료"], ans: 0, exp: "낫 모양 적혈구 이형합성자는 말라리아에 걸리지 않아 자연선택되었습니다." },
+                    { q: "공업 암화 현상에서 검은 나방의 비율이 늘어난 원인은?", opts: ["포식자 눈 피함", "유독가스 섭취", "검은 그을음 유전", "햇빛 흡수"], ans: 0, exp: "나무 줄기가 어두워져 검은 나방이 새의 눈에 띄지 않아 생존율이 높아졌습니다." },
+                    { q: "생물 다양성을 위협하는 가장 큰 요인은?", opts: ["서식지 파괴 및 단절", "외래종 유입", "불법 포획", "기후 변화"], ans: 0, exp: "무분별한 개발로 인한 서식지 파괴가 가장 큰 위협 요인입니다." },
+                    { q: "도로 건설로 서식지가 조각나는 현상을 무엇이라 하는가?", opts: ["서식지 단절", "서식지 확장", "생태 통로", "자연 보호"], ans: 0, exp: "서식지가 분할되어 이동과 교배가 제한되는 서식지 단절입니다." },
+                    { q: "서식지 단절을 완화하기 위해 도로 위에 설치하는 구조물은?", opts: ["생태 통로", "방음벽", "중앙분리대", "배수로"], ans: 0, exp: "야생 동물의 이동 경로를 이어주는 생태 통로입니다." },
+                    { q: "배스, 가시박, 황소개구리처럼 고유 생태계를 교란하는 종은?", opts: ["외래 생물종", "토종 생물", "멸종 위기종", "천연기념물"], ans: 0, exp: "천적이 없어 고유종을 위협하는 외래종입니다." },
+                    { q: "외래종 유입이 생태계에 미치는 해로운 영향은?", opts: ["먹이 그물 파괴", "종 다양성 증가", "서식지 확대", "유전자 보존"], ans: 0, exp: "고유종의 서식지를 빼앗고 먹이 사슬과 생태계를 교란합니다." },
+                    { q: "생물 다양성 보전을 위한 국제 협약 중 습지 보전 협약은?", opts: ["람사르 협약", "바젤 협약", "기후변화 협약", "몬트리올 의정서"], ans: 0, exp: "물새 서식지로서 중요한 습지를 보호하는 람사르 협약입니다." },
+                    { q: "멸종 위기에 처한 야생 동식물의 국제 거래를 제한하는 협약은?", opts: ["CITES 협약", "람사르 협약", "기후 협약", "파리 협정"], ans: 0, exp: "CITES(멸종위기종 국제거래협약)입니다." },
+                    { q: "유전자 변형 생물체(GMO) 이용 시 우려되는 생태계 문제점은?", opts: ["유전적 단순화", "종 다양성 급증", "천적 무한 증가", "돌연변이 소멸"], ans: 0, exp: "특정 GMO의 우세로 야생종 생태계 밀려남 및 유전 다양성 감소 우려가 있습니다." },
+                    { q: "생물종을 과학적으로 분류하는 가장 기본적인 단위는?", opts: ["종(Species)", "속", "목", "계"], ans: 0, exp: "생물 분류의 기본 단위는 '종'입니다." },
+                    { q: "생물학적 종의 정의로 옳은 기준은?", opts: ["생식 능력 자손", "겉모습 동일", "서식지 동일", "먹이 동일"], ans: 0, exp: "자연 상태에서 교배하여 생식 능력이 있는 자손을 낳을 수 있는 집단입니다." },
+                    { q: "암말과 수나귀 사이에서 태어난 노새가 별개의 종인 이유는?", opts: ["자손 생식 능력 없음", "겉모습 다름", "서식지 다름", "염색체 동일"], ans: 0, exp: "노새는 생식 능력이 없어 말을 수컷과 나귀는 서로 다른 종으로 봅니다." },
+                    { q: "변이가 일어나는 주요 유전적 원인은?", opts: ["돌연변이와 생식", "용불용 사용", "환경 적응만", "획득 형질"], ans: 0, exp: "DNA 돌연변이와 생식 세포 형성 시 유전자 조합이 변이를 만듭니다." },
+                    { q: "유전적 변이와 환경 적응 중 자연선택에 직접 작용하는 것은?", opts: ["유전적 변이", "후천적 변이", "인공 가공", "단순 영양 상태"], ans: 0, exp: "자손에게 전달되는 유전적 변이가 자연선택의 대상이 됩니다." },
+                    { q: "생물 다양성이 인류에게 주는 자원적 가치가 아닌 것은?", opts: ["플라스틱 생산", "의약품 원료", "식량 자원", "목재 자원"], ans: 0, exp: "플라스틱은 석유화학 인공 합성품입니다." },
+                    { q: "버드나무 껍질에서 추출하여 만든 소염진통제 의약품은?", opts: ["아스피린", "페니실린", "페니실린2", "알코올"], ans: 0, exp: "버드나무의 살리실산 성분에서 아스피린을 개발했습니다." },
+                    { q: "푸른곰팡이에서 발견한 최초의 항생제는?", opts: ["페니실린", "아스피린", "과산화수소", "백신"], ans: 0, exp: "플레밍이 푸른곰팡이에서 발견한 페니실린입니다." },
+                    { q: "국립공원 지정 및 야생생물 보호구역 설정의 목적은?", opts: ["서식지 보전", "관광 수입 증대", "외래종 번식", "개발 촉진"], ans: 0, exp: "생물의 서식지를 인위적 파괴로부터 안전하게 보호하는 것입니다." },
+                    { q: "생태계 구성 요소 중 빛, 온도, 물, 흙 등은 무엇인가?", opts: ["비생물적 요인", "생물적 요인", "생산자 요인", "분해자 요인"], ans: 0, exp: "생물을 둘러싼 무생물 환경을 비생물적 요인이라 합니다." },
+                    { q: "다음 중 자연선택의 예가 아닌 것은?", opts: ["디자이너 옷 착용", "항생제 내성균", "갈라파고스 핀치", "공업 암화 나방"], ans: 0, exp: "인공 옷 착용은 생물학적 자연선택과 관련이 없습니다." },
+                    { q: "집단 내 유전자 풀의 변화로 새로운 종이 출현하는 현상은?", opts: ["종 분화(진화)", "개체 유지", "자연 소멸", "획득 유전"], ans: 0, exp: "지리적 격리나 자연선택 누적으로 종 분화가 일어납니다." },
+                    { q: "환경 변화에 대한 적응(Adaptation)의 결과는?", opts: ["생존 및 번식", "즉시 멸종", "변이 소멸", "유전자 정지"], ans: 0, exp: "환경에 잘 적응한 개체가 더 많은 자손을 남기게 됩니다." },
+                    { q: "종 다양성을 비교할 때 단순히 종의 수뿐만 아니라 무엇을 보는가?", opts: ["종의 균등도", "개체 크기", "개체 수명", "발견 연도"], ans: 0, exp: "각 종이 얼마나 균등 비율로 존재하는지(종 균등도)가 중요합니다." },
+                    { q: "산림 채벌 및 개간으로 열대 우림이 줄어들 때의 여파는?", opts: ["생물 다양성 급감", "유전 변이 급증", "생태계 확장", "이산화탄소 감소"], ans: 0, exp: "세계에서 종 다양성이 가장 높은 열대 우림 파괴는 다양성 급감을 초래합니다." },
+                    { q: "남획(Overfishing/Overhunting)의 정의는?", opts: ["과도한 포획", "인공 번식", "자연 방류", "서식지 교체"], ans: 0, exp: "생물 자원을 재생산 속도보다 과도하게 잡는 행위입니다." },
+                    { q: "생물 다양성 보전 협약(CBD)의 3대 목표가 아닌 것은?", opts: ["유전자 독점", "다양성 보전", "지속가능 이용", "이익의 공평 배분"], ans: 0, exp: "유전자 자원의 이익 공유와 보전이 목표이며 독점이 아닙니다." },
+                    { q: "자연선택설에서 환경은 변이를 직접 일으키는가?", opts: ["변이 선택만 함", "변이 직접 창조", "유전자 조작", "아무 영향 없음"], ans: 0, exp: "환경은 이미 존재하는 변이 중 생존에 유리한 것을 '선택'할 뿐입니다." },
+                    { q: "다음 중 유전적 다양성을 높이는 방법은?", opts: ["다양한 부모 교배", "단일 영양 번식", "복제 기술만 사용", "근친 교배"], ans: 0, exp: "유성 생식을 통해 무작위 유전자 조합을 만드는 것입니다." },
+                    { q: "종 다양성이 높은 생태계의 특징은?", opts: ["먹이 그물 복잡", "먹이 사슬 단순", "환경 변화 취약", "생산자 단일화"], ans: 0, exp: "종 수가 많아 먹이 그물이 복잡하므로 생태계가 안정적입니다." },
+                    { q: "종 다양성이 낮고 먹이 사슬이 단순한 생태계의 약점은?", opts: ["한 종 멸종 시 파동", "환경 변동에 강함", "영양 단계 무한", "에너지 효율 100%"], ans: 0, exp: "대체 먹이가 없어 한 종이 사라지면 전체 생태계가 흔들립니다." },
+                    { q: "야생 동물 보호를 위해 야간 도로 조명을 조절하는 까닭은?", opts: ["빛 공해 차단", "전기 절약만", "차량 속도 저하", "포식 촉진"], ans: 0, exp: "야행성 동물의 생태 교란과 Roadkill을 줄이기 위함입니다." },
+                    { q: "종자 은행(Seed Bank)의 주요 기능은?", opts: ["식물 유전자 보존", "곡물 가격 조작", "외래종 번식", "화학 비료 제조"], ans: 0, exp: "멸종 위기 식물의 씨앗을 보관하여 유전 자원을 지킵니다." },
+                    { q: "생물 찍찍이(벨크로 테이프)의 발명 모티브 생물은?", opts: ["도깨비바늘 열매", "연꽃잎 구조", "홍합 단백질", "상어 비늘"], ans: 0, exp: "갈고리 모양의 도깨비바늘/우엉 열매 가시를 모방했습니다." },
+                    { q: "연꽃잎의 물방울이 굴러떨어지는 현상을 응용한 기술은?", opts: ["방수 표면 기술", "초고속 비행", "흡음재 개발", "발광 소재"], ans: 0, exp: "연꽃잎 미세 돌기의 자가 세정 방수 나노 기술입니다." },
+                    { q: "상어 피부 비늘 구조를 응용하여 개발한 제품은?", opts: ["전신 수영복", "비행기 날개", "잠수함 엔진", "체온 유지복"], ans: 0, exp: "돌기 구조로 물의 마찰 저항을 줄이는 수영복입니다." },
+                    { q: "생명 공학 및 생체 모방 기술의 기반이 되는 바탕은?", opts: ["생물 다양성", "화석 연료", "합성 플라스틱", "단일 인공 지능"], ans: 0, exp: "다양한 생물의 구조와 기능이 생체 모방 기술의 아이디어가 됩니다." },
+                    { q: "환경이 급변할 때 생물 집단이 살아남을 가능성을 높여주는 핵심은?", opts: ["유전적 다양성", "개체 수 동일", "외형 동일성", "동일 음식 섭취"], ans: 0, exp: "다양한 유전 형질이 있어야 변화된 환경에 적합한 개체가 존재합니다." },
+                    { q: "빡쌤이 전하는 진화 및 다양성 암기 핵심!", opts: ["변이 -> 자연선택", "용불용 유전", "환경이 변이 창조", "다양성은 불필요"], ans: 0, exp: "다양한 변이 중에서 환경에 유리한 개체가 자연선택된다는 사실!" }
+                ]
+            },
+            "u4": {
+                title: "4소단원: 생태계와 지구 환경",
+                desc: "생태계 구성, 에너지 흐름과 물질 순환, 지구 온난화 및 기후 변화",
+                color: "from-blue-600 to-cyan-500",
+                questions: [
+                    { q: "빛 에너지를 이용해 유기물을 합성하는 생태계 구성원은?", opts: ["생산자", "1차 소비자", "분해자", "2차 소비자"], ans: 0, exp: "식물, 식물 플랑크톤 등 광합성을 하는 생물은 생산자입니다." },
+                    { q: "생산자를 먹고 사는 사슴, 토끼 등은 어떤 구성원인가?", opts: ["1차 소비자", "생산자", "2차 소비자", "분해자"], ans: 0, exp: "초식 동물은 생산자를 직접 섭취하는 1차 소비자입니다." },
+                    { q: "사체나 배설물의 유기물을 무기물로 분해하는 세균, 버섯은?", opts: ["분해자", "생산자", "1차 소비자", "3차 소비자"], ans: 0, exp: "유기물을 분해하여 무생물 환경으로 돌아가게 하는 분해자입니다." },
+                    { q: "생물 간에 먹고 먹히는 관계가 연결된 복잡한 망 구조는?", opts: ["먹이 그물", "먹이 사슬", "생태 피라미드", "에너지 직선"], ans: 0, exp: "여러 먹이 사슬이 얽혀 있는 복잡한 관계는 먹이 그물입니다." },
+                    { q: "생태계에서 에너지가 이동할 때 최종 형태는?", opts: ["열에너지 방출", "화학 에너지 축적", "빛에너지 전환", "전기 에너지"], ans: 0, exp: "각 영양 단계를 거치면서 호흡에 의해 열에너지로 방출됩니다." },
+                    { q: "생태계 내에서 물질(예: 탄소, 질소)의 이동 방식 특징은?", opts: ["순환함", "일방적 방출", "우주 이탈", "소멸됨"], ans: 0, exp: "에너지는 한 방향으로 흐르고 사라지지만, 물질은 생태계 내를 순환합니다." },
+                    { q: "상위 영양 단계로 갈수록 에너지 총량의 변화는?", opts: ["감소함", "증가함", "일정함", "무한대"], ans: 0, exp: "호흡열 방출 등으로 인해 상위 영양 단계로 갈수록 에너지량이 줄어듭니다." },
+                    { q: "한 영양 단계에서 다음 단계로 이동하는 에너지 비율은?", opts: ["에너지 효율", "생량 효율", "피라미드 지수", "광합성율"], ans: 0, exp: "(현 영양단계 에너지 / 전 영양단계 에너지) × 100 이 에너지 효율입니다." },
+                    { q: "생태계 평형이 유지되는 주요 원리는?", opts: ["먹이 그물 복잡성", "단일 인공 조절", "생산자 제거", "소비자 소멸"], ans: 0, exp: "먹이 그물이 복잡할수록 피드백 작용으로 평형이 잘 유지됩니다." },
+                    { q: "1차 소비자가 일시적으로 급증했을 때 생산자의 양 변화는?", opts: ["일시적 감소", "일시적 증가", "변화 없음", "무한 증식"], ans: 0, exp: "1차 소비자가 많아지면 먹히는 생산자의 양은 줄어듭니다." },
+                    { q: "대기 중 온실가스가 지표 방출 열을 흡수하여 온도를 유지하는 현상은?", opts: ["온실 효과", "대기 대순환", "엘니뇨", "사막화"], ans: 0, exp: "지구 대기가 열을 적절히 잡아주는 자연스러운 온실 효과입니다." },
+                    { q: "화석 연료 사용 증가로 온실 효과가 과도해져 기온이 오르는 현상은?", opts: ["지구 온난화", "지구 빙하기", "오존층 파괴", "열섬 현상"], ans: 0, exp: "인위적 온실가스 증가로 평균 기온이 상승하는 지구 온난화입니다." },
+                    { q: "대표적인 온실가스에 해당하지 않는 기체는?", opts: ["산소(O2)", "이산화 탄소(CO2)", "메테인(CH4)", "수증기(H2O)"], ans: 0, exp: "산소는 온실가스가 아닙니다. 이산화탄소, 메테인, 수증기가 대표적입니다." },
+                    { q: "지구 온난화로 인한 해수면 상승의 주요 원인은?", opts: ["빙하 융해+열팽창", "해수 증발", "해저 지진", "강수량 감소"], ans: 0, exp: "대륙 빙하가 녹고 바닷물의 온도가 올라 열팽창하기 때문입니다." },
+                    { q: "적도 지방의 과열된 열을 극지방으로 운반하는 지구 시스템 순환은?", opts: ["대기 및 해류 순환", "지각 변동", "탄소 고정", "화산 활동"], ans: 0, exp: "대기 대순환과 표층 해류가 지구의 열 에너지를 재분배합니다." },
+                    { q: "동태평양 적도 수역의 수온이 평년보다 높아지는 현상은?", opts: ["엘니뇨", "라니냐", "사막화", "열대야"], ans: 0, exp: "무역풍이 약해져 동태평양 수온이 높아지는 엘니뇨 현상입니다." },
+                    { q: "무역풍이 강해져 동태평양 적도 수역 수온이 평년보다 낮아지는 현상은?", opts: ["라니냐", "엘니뇨", "지구 온난화", "남방 진동"], ans: 0, exp: "무역풍 강화로 서태평양 수온이 올라가고 동태평양은 낮아지는 라니냐입니다." },
+                    { q: "엘니뇨 발생 시 서태평양(인도네시아 등) 지역에 나타나는 기상 이상은?", opts: ["가뭄과 건조", "폭우와 홍수", "해수면 상승", "태풍 소멸"], ans: 0, exp: "따뜻한 바닷물이 동쪽으로 이동하여 서태평양은 하강 기류가 생겨 가뭄이 듭니다." },
+                    { q: "사막 주변 지역의 땅이 황폐해져 사막으로 변하는 현상은?", opts: ["사막화", "엘니뇨", "녹화 사업", "부영양화"], ans: 0, exp: "과도한 방목, 산림 파괴, 가뭄 등으로 땅이 황폐해지는 사막화입니다." },
+                    { q: "지구 대기 대순환에서 위도 0°~30° 사이에 형성되는 순환 세포는?", opts: ["해들리 순환", "페렐 순환", "극 순환", "제트류"], ans: 0, exp: "적도 상승 기류와 위도 30도 하강 기류로 이루어진 해들리 순환입니다." },
+                    { q: "위도 30° 부근(사막이 주로 분포하는 이유)의 기류 특징은?", opts: ["하강 기류(고압대)", "상승 기류(저압대)", "강수량 과다", "무풍지대 박무"], ans: 0, exp: "아열대 고압대의 하강 기류로 구름이 생기지 않아 건조합니다." },
+                    { q: "지구 표면에서 반사되는 태양 에너지의 비율을 무엇이라 하는가?", opts: ["반사율(알베도)", "흡수율", "복사율", "굴절률"], ans: 0, exp: "빙하나 눈은 반사율(알베도)이 높아 태양열을 많이 반사합니다." },
+                    { q: "지구 온난화로 북극 빙하가 녹으면 지구 반사율의 변화는?", opts: ["반사율 감소", "반사율 증가", "반사율 일정", "100% 반사"], ans: 0, exp: "어두운 바다가 노출되어 반사율이 감소하고 열 흡수가 늘어납니다." },
+                    { q: "탄소 순환에서 대기 중 이산화 탄소를 유기물로 고정하는 과정은?", opts: ["광합성", "세포 호흡", "화석연료 연소", "해양 방출"], ans: 0, exp: "생산자가 광합성을 통해 CO2를 포도당 등 유기물로 전환합니다." },
+                    { q: "생물이 호흡할 때 대기 중으로 방출되는 탄소 형태는?", opts: ["이산화 탄소(CO2)", "포도당", "탄산 칼슘", "메테인"], ans: 0, exp: "유기물을 분해하여 energy를 얻고 CO2 기체로 배출합니다." },
+                    { q: "해양에 녹아 있는 탄소가 조개껍데기나 석회암이 되는 형태는?", opts: ["탄산 칼슘(CaCO3)", "메테인", "이산화 탄소", "석유"], ans: 0, exp: "탄산 이온이 칼슘 이온과 결합하여 석회암(지권)으로 저장됩니다." },
+                    { q: "에너지 피라미드에서 각 영양 단계의 상단 폭이 뜻하는 것은?", opts: ["에너지 보유량", "개체 크기", "이동 속도", "수명 길이"], ans: 0, exp: "피라미드의 각 층 부피는 해당 영양 단계의 에너지 양을 나타냅니다." },
+                    { q: "중금속이나 난분해성 물질이 상위 포식자로 갈수록 농축되는 현상은?", opts: ["생물 농축", "에너지 이동", "물질 순환", "부영양화"], ans: 0, exp: "배설되지 않고 체내에 쌓여 상위 영양 단계일수록 농도가 급증합니다." },
+                    { q: "DDT나 수은 같은 물질이 생물 농축을 잘 일으키는 이유는?", opts: ["체외 배출 안 됨", "쉽게 분해됨", "물에 잘 녹음", "에너지로 쓰임"], ans: 0, exp: "지방 조직에 축적되고 잘 분해되거나 배출되지 않기 때문입니다." },
+                    { q: "한 생태계의 생산자가 10,000 kJ일 때 2차 소비자의 에너지는(효율 10%)?", opts: ["100 kJ", "1,000 kJ", "10 kJ", "1 kJ"], ans: 0, exp: "1차 소비자(1,000 kJ) -> 2차 소비자(100 kJ)가 됩니다." },
+                    { q: "북태평양의 표층 해류 순환을 일으키는 주된 바람은?", opts: ["무역풍과 편서풍", "극동풍과 극풍", "마이크로풍", "계절풍만"], ans: 0, exp: "위도별 무역풍(동->서)과 편서풍(서->동)이 표층 해류를 순환시킵니다." },
+                    { q: "우리나라 주변을 흐르는 대표적인 난류 해류는?", opts: ["쿠로시오 해류", "캘리포니아 해류", "카나리아 해류", "페루 해류"], ans: 0, exp: "저위도에서 고위도로 따뜻한 물을 나르는 쿠로시오 해류입니다." },
+                    { q: "화석 연료의 과도한 연소가 지구 탄소 순환에 준 영향은?", opts: ["대기 탄소 급증", "지권 탄소 증가", "해양 탄소 소멸", "광합성 중단"], ans: 0, exp: "지권에 매장된 탄소를 대기 중 CO2로 다량 방출시켰습니다." },
+                    { q: "기후 변화 문제를 해결하기 위한 국제적인 협정은?", opts: ["파리 기후변화 협정", "바젤 협약", "RAMSAR 협약", "CITES"], ans: 0, exp: "지구 평균 기온 상승을 1.5℃ 이내로 제한하려는 파리 협정입니다." },
+                    { q: "지구 온난화로 인한 이상 기후 현상이 아닌 것은?", opts: ["빙하 면적 증가", "대형 가뭄 폭우", "해수면 상승", "열대성 저기압 강화"], ans: 0, exp: "온난화가 진행되면 빙하 면적이 지속적으로 감소합니다." },
+                    { q: "생태 피라미드의 구성 요소가 아닌 항목은?", opts: ["개체 수, 생물량, 에너지", "빛의 세기 피라미드", "에너지 피라미드", "생물량 피라미드"], ans: 0, exp: "개체수, 생물량, 에너지가 생태 피라미드의 3대 요소입니다." },
+                    { q: "해양의 탄소 흡수 능력이 떨어지는 원인은?", opts: ["수온 상승시 기체 용해도 감소", "수온 하강", "해수면 하강", "염분 급증"], ans: 0, exp: "수온이 올라가면 기체의 용해도가 떨어져 CO2를 덜 흡수합니다." },
+                    { q: "지구 시스템 에너지원 중 가장 양이 압도적인 것은?", opts: ["태양 에너지", "지구 내부 에너지", "조력 에너지", "원자력"], ans: 0, exp: "지구 전체 에너지의 99.98% 이상이 태양 에너지입니다." },
+                    { q: "태양 에너지가 원인이 되어 일어나는 지구 현상이 아닌 것은?", opts: ["화산 및 지진", "대기 대순환", "비와 눈(수권 순환)", "광합성"], ans: 0, exp: "화산과 지진은 지구 내부 에너지가 근원입니다." },
+                    { q: "화석 연료(석탄, 석유)에 저장된 에너지의 근원은?", opts: ["태양 에너지", "지구 내부 에너지", "조력 에너지", "핵에너지"], ans: 0, exp: "고대 생물이 태양에너지를 받아서 광합성한 유기물이 묻힌 것입니다." },
+                    { q: "풍력 발전이나 수력 발전의 근원이 되는 에너지도 무엇인가?", opts: ["태양 에너지", "조력 에너지", "지열 에너지", "원자력"], ans: 0, exp: "태양열에 의한 대기 이동(바람)과 물의 증발 순환이 근원입니다." },
+                    { q: "밀물과 썰물을 일으키는 지구 시스템의 근원 에너지는?", opts: ["조력 에너지", "태양 에너지", "지구 내부 에너지", "풍력"], ans: 0, exp: "달과 태양의 인력에 의한 조력 에너지입니다." },
+                    { q: "온실 가스 감축을 위한 개인의 노력으로 적절한 것은?", opts: ["대중교통 이용", "일회용품 사용 확대", "냉난방 온도 과도 설정", "수입 식품만 소비"], ans: 0, exp: "에너지 절약과 대중교통 이용이 탄소 배출을 줄입니다." },
+                    { q: "탄소 배출권 거래제의 취지는?", opts: ["배출량 제한 및 거래", "탄소 무제한 배출", "화석연료 보조금", "탄소 세금 소멸"], ans: 0, exp: "기업별 배출 한도를 정하고 남거나 부족한 권리를 거래하게 합니다." },
+                    { q: "대기 대순환에서 위도 30°~60° 사이 지표 부근에서 부는 바람은?", opts: ["편서풍", "무역풍", "극동풍", "태풍"], ans: 0, exp: "중위도 지역 지표 부근에서는 서쪽에서 동쪽으로 편서풍이 붑니다." },
+                    { q: "적도 근처(위도 0°) 대기 압력대와 기류의 특징은?", opts: ["적도 저압대(상승 기류)", "아열대 고압대", "극 고압대", "하강 기류만"], ans: 0, exp: "강한 태양열로 공기가 가열되어 상승 기류(저압대)가 형성됩니다." },
+                    { q: "지구 온난화가 지속될 때 생태계 서식지의 이동 방향은?", opts: ["고위도 및 고지대", "저위도 및 평지", "적도 방향", "해저 깊은 곳"], ans: 0, exp: "기온이 올라가므로 더 추운 고위도나 산 위쪽으로 이동합니다." },
+                    { q: "생태계 평형의 회복 능력이 한계를 넘어서면 일어나는 일은?", opts: ["생태계 파괴 및 붕괴", "자동 복구 연장", "생산자 무한 증가", "신종 급증"], ans: 0, exp: "한계수용량을 넘는 환경 오염이나 파괴는 평형을 완전히 깨뜨립니다." },
+                    { q: "엘니뇨 때 동태평양 연안(남미 페루) 어장의 변화는?", opts: ["용승 약화로 어장 파괴", "용승 강화 어획 증가", "변화 없음", "새우 급증"], ans: 0, exp: "차가운 하층수의 용승이 차단되어 영양염류가 줄고 어장이 파괴됩니다." },
+                    { q: "빡쌤이 알려주는 생태계 파트 완벽 포인트!", opts: ["에너지 흐름, 물질 순환", "에너지 순환, 물질 이탈", "에너지 창조", "모두 일회성"], ans: 0, exp: "에너지는 한 방향 흐름! 물질은 생태계 내 순환한다는 공식!" }
+                ]
+            },
+            "u5": {
+                title: "5소단원: 발전과 신재생 에너지",
+                desc: "전자기 유도, 전력 수송, 신재생 에너지 및 지속 가능한 발전",
+                color: "from-amber-500 to-red-600",
+                questions: [
+                    { q: "자석의 운동으로 코일에 전류가 흐르는 현상은?", opts: ["전자기 유도", "정전기 유도", "광전 효과", "열전 효과"], ans: 0, exp: "자기장의 변화로 코일에 전류가 유도되는 전자기 유도 현상입니다." },
+                    { q: "전자기 유도에 의해 코일에 흐르는 전류를 무엇이라 하는가?", opts: ["유도 전류", "직류 전류", "정전기", "과전류"], ans: 0, exp: "자기장 변화에 의해 생기는 전류를 유도 전류라고 합니다." },
+                    { q: "유도 전류의 방향을 결정하는 법칙(자기장 변화 방해 방향)은?", opts: ["렌츠의 법칙", "패러데이 법칙", "옴의 법칙", "플레밍의 왼손 법칙"], ans: 0, exp: "유도 전류는 자기장의 변화를 방해하는 방향으로 흐릅니다(렌츠 법칙)." },
+                    { q: "유도 기전력(전압)의 크기를 결정하는 법칙은?", opts: ["패러데이 전자기 유도 법칙", "렌츠 법칙", "쿨롱 법칙", "볼타 법칙"], ans: 0, exp: "코일의 감은 수와 자기장 변화 속도에 비례한다는 패러데이 법칙입니다." },
+                    { q: "유도 전류를 크게 하는 방법으로 틀린 것은?", opts: ["자석천천히 움직임", "강한 자석 사용", "빠르게 움직임", "코일 많이 감음"], ans: 0, exp: "자석을 천천히 움직이면 자기장 변화율이 낮아 유도 전류가 작아집니다." },
+                    { q: "대부분의 발전기(화력, 수력, 원자력)가 전기를 만드는 공통 원리는?", opts: ["전자기 유도", "광전 효과", "화학 반응", "열전 유도"], ans: 0, exp: "터빈을 돌려 자석/코일을 회전시키는 전자기 유도 원리입니다." },
+                    { q: "화력 발전의 에너지 변환 단계로 옳은 것은?", opts: ["화학->열->운동->전기", "전기->운동->열", "열->화학->전기", "핵->열->전기"], ans: 0, exp: "연료(화학) -> 보일러(열) -> 터빈(운동) -> 발전기(전기)입니다." },
+                    { q: "핵발전(원자력)에서 사용하는 주 연료는?", opts: ["우라늄-235", "석탄", "수소", "메테인"], ans: 0, exp: "우라늄-235의 핵분열 체인 반응을 이용합니다." },
+                    { q: "발전소에서 만든 전력을 가정이나 공장으로 보내는 과정을 무엇이라 하나?", opts: ["전력 수송(송전)", "전력 발전", "전력 변전", "전력 축전"], ans: 0, exp: "발전소에서 소비지까지 전기를 보내는 과정이 송전입니다." },
+                    { q: "송선 선로에서 발생하는 전력 손실(P손실) 공식은?", opts: ["I²R", "VI", "V/R", "I/V"], ans: 0, exp: "손실 전력은 (송전 전류의 제곱) × (저항) 입니다." },
+                    { q: "송전 선로의 손실 전력을 줄이는 가장 효과적인 방법은?", opts: ["송전 전압 높이기", "송전 전압 낮추기", "전선 가늘게 하기", "전선 길게 하기"], ans: 0, exp: "전압을 N배 높이면 전류가 1/N로 줄어 손실 전력은 1/N²로 급감합니다." },
+                    { q: "전압을 높이거나 낮추는 장치를 무엇이라 하는가?", opts: ["변압기", "전동기", "발전기", "축전기"], ans: 0, exp: "전자기 유도 원리를 이용해 전압을 바꾸는 변압기(Transformer)입니다." },
+                    { q: "변압기 1차 코일과 2차 코일의 전압비(V1/V2)는 무엇과 비례하는가?", opts: ["코일 감은 수비(N1/N2)", "전류비(I1/I2)", "저항비", "전력비 역수"], ans: 0, exp: "전압비는 코일의 감은 수 비와 같습니다 (V1/V2 = N1/N2)." },
+                    { q: "이상적인 변압기에서 1차 코일과 2차 코일의 전력(P = VI) 관계는?", opts: ["P1 = P2 (전력 보존)", "P1 < P2", "P1 > P2", "P2 = 0"], ans: 0, exp: "에너지 보존 법칙에 의해 손실이 없다면 입력 전력과 출력 전력은 같습니다." },
+                    { q: "초전도체 전선을 송전선으로 사용할 때 장점은?", opts: ["저항 0 (손실 0)", "비용 대폭 절감", "상온 유지 쉬움", "전압 강하 극대"], ans: 0, exp: "임계 온도 이하에서 저항이 0이 되므로 열 손실 없이 송전할 수 있습니다." },
+                    { q: "지능형 전력망으로서 전력 공급과 소비를 IT로 최적화하는 시스템은?", opts: ["스마트 그리드", "초전도 그리드", "마이크로 배전", "DC 변전소"], ans: 0, exp: "실시간 정보 교환으로 전력 효율을 극대화하는 스마트 그리드입니다." },
+                    { q: "태양의 빛에너지를 직접 전기 에너지로 바꾸는 장치는?", opts: ["태양 전지(광전 효과)", "태양열 터빈", "풍력 발전기", "연료 전지"], ans: 0, exp: "반도체 p-n 접합을 이용해 빛을 전기로 바꾸는 태양 전지입니다." },
+                    { q: "태양 전지의 작동 원리가 되는 물리 현상은?", opts: ["광전 효과", "전자기 유도", "열전 효과", "핵융합"], ans: 0, exp: "빛을 쬐면 전자와 양공이 분리되어 전류가 흐르는 광전 효과입니다." },
+                    { q: "바람의 운동 에너지로 터빈을 돌려 전기를 만드는 발전은?", opts: ["풍력 발전", "조력 발전", "지열 발전", "파력 발전"], ans: 0, exp: "바람의 힘으로 날개를 회전시키는 풍력 발전입니다." },
+                    { q: "수소와 산소의 화학 반응으로 전기와 물을 만드는 장치는?", opts: ["수소 연료 전지", "축전지", "태양 전지", "원자력 셀"], ans: 0, exp: "수소의 산화 반응을 이용해 전기를 생산하고 부산물로 물만 나옵니다." },
+                    { q: "수소 연료 전지의 대표적인 친환경적 장점은?", opts: ["오염물질(물만 배출)", "소음 발생 극대", "연료 무제한 자급", "터빈 소음 발생"], ans: 0, exp: "온실가스나 온해 물질 없이 순수한 물(H2O)만 배출됩니다." },
+                    { q: "조수간만의 차(밀물과 썰물)를 이용하여 전기를 얻는 방식은?", opts: ["조력 발전", "파력 발전", "조류 발전", "해양 열에너지"], ans: 0, exp: "해수면의 높이 차이를 이용해 터빈을 돌리는 조력 발전입니다." },
+                    { q: "파도의 상하 운동 및 입자 운동을 활용한 발전 방식은?", opts: ["파력 발전", "조력 발전", "수력 발전", "지열 발전"], ans: 0, exp: "파도가 칠 때 공기나 물의 움직임으로 터빈을 돌리는 파력 발전입니다." },
+                    { q: "지구 내부의 열에너지(온천수, 수증기)로 터빈을 돌리는 발전은?", opts: ["지열 발전", "조력 발전", "태양열 발전", "바이오 발전"], ans: 0, exp: "지하 깊은 곳의 높은 열을 이용하는 지열 발전입니다." },
+                    { q: "기존의 신에너지와 재생에너지를 합쳐 부르는 말은?", opts: ["신재생 에너지", "화석 에너지", "원자력 에너지", "방사능 에너지"], ans: 0, exp: "신에너지(연료전지 등)와 재생에너지(태양, 풍력 등)를 합친 용어입니다." },
+                    { q: "태양광 발전의 단점으로 올바른 것은?", opts: ["날씨/일조량 영향 받음", "자원 고갈 위험", "온실가스 다량 배출", "소음 극심"], ans: 0, exp: "밤이나 비가 오는 날에는 발전량이 급감하는 단점이 있습니다." },
+                    { q: "풍력 발전 설치 시 고려해야 할 환경적 단점은?", opts: ["소음 및 조류 충돌", "온실가스 배출", "방사능 누출", "수질 오염"], ans: 0, exp: "날개 회전 소음과 새들이 부딪히는 조류 충돌 문제가 발생할 수 있습니다." },
+                    { q: "화력 발전 시 배출되어 산성비의 원인이 되는 기체는?", opts: ["이산화 황(SO2)", "수소 기체", "질소 기체", "헬륨"], ans: 0, exp: "석탄/석유에 포함된 황 성분이 산화된 이산화 황(SO2)입니다." },
+                    { q: "핵발전의 주요 장점과 단점이 바르게 짝지어진 것은?", opts: ["연료비 저렴 / 방사성 폐기물", "온실가스 다량 / 소음 심함", "설치비 제로 / 자원 무제한", "연료 공급 불발 / 출력이 가변"], ans: 0, exp: "대용량 발전과 온실가스가 적으나 방사성 폐기물 처리가 문제입니다." },
+                    { q: "송전 전압을 2배로 높이면, 송전선 손실 전력은 어떻게 변하는가?", opts: ["1/4 배로 감소", "1/2 배로 감소", "2배로 증가", "4배로 증가"], ans: 0, exp: "전류가 1/2이 되므로 손실 전력(I²R)은 (1/2)² = 1/4이 됩니다." },
+                    { q: "송전선의 저항을 줄이기 위한 방법으로 옳지 않은 것은?", opts: ["전선을 길게 늘림", "굵은 전선 사용", "저항 작은 재질 사용", "초전도체 사용"], ans: 0, exp: "전선의 길이가 길어지면 저항이 더 커집니다." },
+                    { q: "변압기 철심에 전류를 흘리지 않고도 2차 코일에 전압이 유도되는 이유는?", opts: ["철심 속 자기장 변화", "정전기 유도", "열 전달", "직접 전자 이동"], ans: 0, exp: "1차 코일의 교류 전류가 만든 자기장 변화가 철심을 타고 전달되기 때문입니다." },
+                    { q: "직류(DC) 대신 교류(AC)를 가정용 전력으로 사용하는 주요 이유는?", opts: ["변압기로 전압 변환 용이", "손실 전력 무조건 0", "배터리 충전 쉬움", "감전 위험 제로"], ans: 0, exp: "교류는 전자기 유도를 이용해 변압기로 전압을 쉽게 올리고 내릴 수 있습니다." },
+                    { q: "미래 에너지로 연구 중인 인공태양 원리의 핵심 기술은?", opts: ["핵융합 발전", "핵분열 발전", "화학 결합", "초전도 연소"], ans: 0, exp: "중수소와 삼중수소를 융합시켜 엄청난 에너지를 얻는 핵융합입니다." },
+                    { q: "핵융합 발전의 원료인 중수소는 어디서 주로 얻을 수 있는가?", opts: ["바닷물", "지하 석유", "대기 중 공기", "우라늄 광산"], ans: 0, exp: "바닷물에 풍부하게 존재하는 중수소를 추출하여 사용합니다." },
+                    { q: "친환경 에너지 도시(에코 시티)의 특징이 아닌 것은?", opts: ["화석연료 의존도 극대화", "신재생 에너지 활용", "자원 재활용 시스템", "단열 건축물 설계"], ans: 0, exp: "화석연료 의존도를 최소화하는 것이 핵심입니다." },
+                    { q: "유기성 폐기물이나 곡물에서 추출하여 연료로 쓰는 에너지는?", opts: ["바이오 에너지", "조력 에너지", "지열 에너지", "광전 에너지"], ans: 0, exp: "옥수수, 사탕수수, 바이오가스 등을 이용하는 바이오 에너지입니다." },
+                    { q: "연료 전지의 음극(-)에 공급하는 연료 기체는?", opts: ["수소(H2)", "산소(O2)", "이산화 탄소", "질소"], ans: 0, exp: "음극에서는 수소가 전자를 잃고 산화(H2 -> 2H+ + 2e-)됩니다." },
+                    { q: "연료 전지의 양극(+)에 공급하는 기체는?", opts: ["산소(O2)", "수소(H2)", "메테인", "암모니아"], ans: 0, exp: "양극에서는 산소가 들어와 전자를 얻고 수소 이온과 결합해 물이 됩니다." },
+                    { q: "에너지 하베스팅(Energy Harvesting)이란?", opts: ["버려지는 에너지 수집 활용", "농작물 에너지 수확", "화석연료 무제한 채굴", "원자력 재처리"], ans: 0, exp: "진동, 체온, 체중 압력 등 버려지는 소소한 에너지를 전기로 모으는 기술입니다." },
+                    { q: "압전 효과를 이용한 에너지 하베스팅의 예시는?", opts: ["압력 발판 발전", "태양광 패널", "풍력 터빈", "지열 온천"], ans: 0, exp: "사람이 밟는 압력이나 진동 변형을 전기로 바꾸는 압전 소자 활용입니다." },
+                    { q: "신재생 에너지가 지속가능한 발전인 이유는?", opts: ["자원 고갈 없고 친환경", "비용 무조건 최저", "설치 장소 제약 없음", "24시간 일정 출력"], ans: 0, exp: "자원이 무한하고 온실가스 배출이 거의 없는 친환경 에너지이기 때문입니다." },
+                    { q: "발전소에서 변전소를 거쳐 주택 근처 주상변압기로 내려오는 전압 형태는?", opts: ["초고압 -> 고압 -> 220V", "220V 고정", "저압 -> 초고압 역전", "직류 고전압만"], ans: 0, exp: "송전 시에는 초고전압으로 높였다가 가정 근처에서 220V로 안전하게 낮춥니다." },
+                    { q: "스마트 그리드에서 ESS(에너지 저장 시스템)의 역할은?", opts: ["남는 전력 저장 후 사용", "전압 강제 낮춤", "무한 발전 공급", "전선 저하 방지"], ans: 0, exp: "신재생 에너지처럼 불규칙하게 생산된 전기를 저장했다가 필요할 때 씁니다." },
+                    { q: "태양광 발전 패널의 주요 재료 반도체 물질은?", opts: ["실리콘(Si)", "구리(Cu)", "철(Fe)", "플라스틱"], ans: 0, exp: "규소(실리콘) 기반의 p형/n형 반도체를 사용하여 만듭니다." },
+                    { q: "패러데이 법칙에서 유도 기전력을 크게 하려면 자기장 변화 시간을 어떻게 해야 하는가?", opts: ["짧게 (빠른 변화)", "길게 (천천히)", "변화 없게", "자석을 고정"], ans: 0, exp: "시간 변화량 dt가 작을수록(빠르게 움직일수록) 유도 기전력이 커집니다." },
+                    { q: "자석의 N극을 코일에 가까이 접근시킬 때 렌츠 법칙에 의해 코일 상단에 생기는 자극은?", opts: ["N극 (밀어내는 방향)", "S극 (당기는 방향)", "무극", "교대 변경"], ans: 0, exp: "다가오는 N극을 방해하기 위해 코일 위쪽에 N극이 유도됩니다." },
+                    { q: "자석의 N극을 코일에서 멀리 뺠 때 코일 상단에 생기는 자극은?", opts: ["S극 (끌어당기는 방향)", "N극", "무극", "전하 소멸"], ans: 0, exp: "멀어지는 N극을 끌어당겨 방해하기 위해 코일 위쪽에 S극이 유도됩니다." },
+                    { q: "수력 발전의 근본적인 에너지 전환 과정은?", opts: ["위치->운동->전기", "열->화학->전기", "핵->위치->전기", "빛->전기"], ans: 0, exp: "물의 위치 에너지가 낙하하면서 운동 에너지로, 발전기에서 전기로 변합니다." },
+                    { q: "빡쌤이 전하는 발전 & 송전 파트 핵심 포인트!", opts: ["P손실 = I²R & 유도전류", "전압 낮출수록 손실 적음", "자석 멈춰야 전기 생성", "태양전지는 터빈 돌림"], ans: 0, exp: "송전 시 손실전력 공식 I²R과 전자기 유도 원리를 완벽히 외워둘 것!" }
+                ]
+            }
+        };
+
+        class ScienceQuizApp {
+            constructor() {
+                this.studentName = localStorage.getItem('ppak_student_name') || '';
+                this.quizMode = 'full'; // 'full' (50Q) or 'quick' (10Q)
+                this.currentUnitId = null;
+                this.currentQuestions = [];
+                this.currentIndex = 0;
+                this.score = 0;
+                this.correctCount = 0;
+                this.userAnswers = [];
+                this.startTime = 0;
+                this.timerInterval = null;
+                this.elapsedMs = 0;
+                this.soundEnabled = true;
+
+                // Web Audio API Context
+                this.audioCtx = null;
+
+                this.initApp();
+            }
+
+            initApp() {
+                this.setupUIEvents();
+                this.updateUserBadge();
+                this.renderUnitCards();
+                this.renderTopRankPreview();
+            }
+
+            setupUIEvents() {
+                const nameInput = document.getElementById('studentNameInput');
+                if (this.studentName) {
+                    nameInput.value = this.studentName;
+                }
+            }
+
+            saveStudentName() {
+                const nameInput = document.getElementById('studentNameInput');
+                const val = nameInput.value.trim();
+                if (!val) {
+                    alert('학생 이름을 입력해주세요!');
+                    return;
+                }
+                this.studentName = val;
+                localStorage.setItem('ppak_student_name', val);
+                this.updateUserBadge();
+                this.playSound('click');
+                alert(`[빡쌤] "${val}" 학생 등록 완료! 랭킹 도전을 시작해라! 🔥`);
+            }
+
+            updateUserBadge() {
+                const badge = document.getElementById('userBadge');
+                const nameSpan = document.getElementById('displayUserName');
+                if (this.studentName) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                    nameSpan.textContent = this.studentName;
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            filterMode(mode) {
+                this.quizMode = mode;
+                const btnFull = document.getElementById('btnModeFull');
+                const btnQuick = document.getElementById('btnModeQuick');
+
+                if (mode === 'full') {
+                    btnFull.className = "px-3 py-1.5 rounded-lg bg-indigo-600 text-white border border-indigo-400 font-bold";
+                    btnQuick.className = "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 hover:text-white font-bold";
+                } else {
+                    btnQuick.className = "px-3 py-1.5 rounded-lg bg-indigo-600 text-white border border-indigo-400 font-bold";
+                    btnFull.className = "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 hover:text-white font-bold";
+                }
+                this.playSound('click');
+            }
+
+            renderUnitCards() {
+                const grid = document.getElementById('unitCardGrid');
+                grid.innerHTML = '';
+
+                Object.keys(QUIZ_DATABASE).forEach(unitKey => {
+                    const unit = QUIZ_DATABASE[unitKey];
+                    const card = document.createElement('div');
+                    card.className = `glass-card rounded-xl p-5 border border-slate-700 hover:border-amber-400/60 transition cursor-pointer flex flex-col justify-between group relative overflow-hidden`;
+                    
+                    card.innerHTML = `
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-gradient-to-br ${unit.color} opacity-10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-xs font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded">
+                                    50문항 탑재
+                                </span>
+                                <i class="fas fa-microscope text-indigo-400 group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <h4 class="font-title text-xl text-white mb-2 group-hover:text-amber-300 transition">${unit.title}</h4>
+                            <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed mb-4">${unit.desc}</p>
+                        </div>
+                        <button onclick="app.startQuiz('${unitKey}')" class="w-full py-2.5 rounded-lg bg-slate-800 group-hover:bg-indigo-600 text-slate-200 group-hover:text-white font-bold text-xs transition flex items-center justify-center gap-2 border border-slate-700 group-hover:border-indigo-400 shadow-md">
+                            <span>퀴즈 도전하기</span>
+                            <i class="fas fa-play text-[10px]"></i>
+                        </button>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            startQuiz(unitId) {
+                if (!this.studentName) {
+                    alert('퀴즈에 도전하려면 먼저 본인의 [이름]을 입력하고 등록해줘!');
+                    document.getElementById('studentNameInput').focus();
+                    return;
+                }
+
+                this.currentUnitId = unitId;
+                const unitData = QUIZ_DATABASE[unitId];
+
+                // Copy question bank
+                let pool = [...unitData.questions];
+                // Shuffle pool
+                pool.sort(() => Math.random() - 0.5);
+
+                if (this.quizMode === 'quick') {
+                    pool = pool.slice(0, 10);
+                } else {
+                    pool = pool.slice(0, 50);
+                }
+
+                this.currentQuestions = pool;
+                this.currentIndex = 0;
+                this.score = 0;
+                this.correctCount = 0;
+                this.userAnswers = [];
+                this.elapsedMs = 0;
+
+                // UI setup for quiz
+                document.getElementById('viewHome').classList.add('hidden');
+                document.getElementById('viewResult').classList.add('hidden');
+                document.getElementById('viewQuiz').classList.remove('hidden');
+
+                document.getElementById('quizSubunitTitle').textContent = unitData.title;
+                document.getElementById('quizHeaderInfo').textContent = this.quizMode === 'quick' ? '실전 10문항 테스트' : '전체 50문항 완벽 타파';
+                document.getElementById('totalQNum').textContent = this.currentQuestions.length;
+
+                this.startTimer();
+                this.renderCurrentQuestion();
+                this.playSound('start');
+            }
+
+            startTimer() {
+                this.startTime = Date.now();
+                clearInterval(this.timerInterval);
+                this.timerInterval = setInterval(() => {
+                    this.elapsedMs = Date.now() - this.startTime;
+                    document.getElementById('quizTimer').textContent = this.formatTime(this.elapsedMs);
+                }, 100);
+            }
+
+            stopTimer() {
+                clearInterval(this.timerInterval);
+            }
+
+            formatTime(ms) {
+                const totalSec = Math.floor(ms / 1000);
+                const min = Math.floor(totalSec / 60);
+                const sec = totalSec % 60;
+                const tenths = Math.floor((ms % 1000) / 100);
+                return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}.${tenths}`;
+            }
+
+            renderCurrentQuestion() {
+                const qData = this.currentQuestions[this.currentIndex];
+                const qNum = this.currentIndex + 1;
+                const total = this.currentQuestions.length;
+
+                document.getElementById('currentQNum').textContent = qNum;
+                document.getElementById('qCardNum').textContent = qNum;
+                document.getElementById('quizProgressBar').style.width = `${((qNum - 1) / total) * 100}%`;
+
+                // Mascot Box Reset
+                document.getElementById('mascotTag').textContent = "빡쌤의 개념 피드백";
+                document.getElementById('mascotComment').textContent = "헷갈리는 선지 형태에 속지 말고 정답을 골라라!";
+                document.getElementById('mascotStatusDot').className = "absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-slate-900";
+
+                document.getElementById('questionText').textContent = qData.q;
+
+                // Options
+                const container = document.getElementById('optionsContainer');
+                container.innerHTML = '';
+
+                // Hide feedback
+                const feedbackBox = document.getElementById('feedbackBox');
+                feedbackBox.className = "hidden rounded-xl p-4 border transition-all duration-300";
+
+                qData.opts.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `option-btn w-full p-4 rounded-xl text-left font-bold text-sm md:text-base transition-all bg-slate-800/80 hover:bg-indigo-900/60 border border-slate-700 hover:border-indigo-400 flex items-center justify-between group shadow-sm`;
+                    btn.onclick = () => this.handleAnswer(idx);
+
+                    btn.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-slate-700 group-hover:bg-indigo-500 text-slate-300 group-hover:text-white flex items-center justify-center font-title text-xs transition">
+                                ${idx + 1}
+                            </span>
+                            <span class="text-slate-100">${optText}</span>
+                        </div>
+                        <i class="far fa-circle text-slate-600 group-hover:text-indigo-300"></i>
+                    `;
+                    container.appendChild(btn);
+                });
+            }
+
+            handleAnswer(selectedIdx) {
+                const qData = this.currentQuestions[this.currentIndex];
+                const isCorrect = selectedIdx === qData.ans;
+                const optionBtns = document.querySelectorAll('.option-btn');
+
+                // Disable all option buttons
+                optionBtns.forEach(btn => btn.onclick = null);
+
+                // Save user response
+                this.userAnswers.push({
+                    q: qData.q,
+                    opts: qData.opts,
+                    userAns: selectedIdx,
+                    correctAns: qData.ans,
+                    isCorrect: isCorrect,
+                    exp: qData.exp
+                });
+
+                if (isCorrect) {
+                    this.correctCount++;
+                    this.score += Math.round(100 / this.currentQuestions.length);
+                    this.playSound('correct');
+
+                    optionBtns[selectedIdx].className = "w-full p-4 rounded-xl text-left font-bold text-sm md:text-base bg-emerald-950/80 border-2 border-emerald-400 text-emerald-200 flex items-center justify-between shadow-lg";
+                    optionBtns[selectedIdx].innerHTML += `<i class="fas fa-check-circle text-emerald-400 text-xl"></i>`;
+
+                    // Mascot comment
+                    document.getElementById('mascotComment').textContent = "🎯 정확하다! 바로 이 개념이야! 잘 외웠네!";
+                    document.getElementById('mascotStatusDot').className = "absolute -top-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-slate-900 animate-ping";
+
+                    this.showFeedback(true, qData.exp);
+                } else {
+                    this.playSound('wrong');
+
+                    optionBtns[selectedIdx].className = "w-full p-4 rounded-xl text-left font-bold text-sm md:text-base bg-rose-950/80 border-2 border-rose-500 text-rose-200 flex items-center justify-between shadow-lg";
+                    optionBtns[selectedIdx].innerHTML += `<i class="fas fa-times-circle text-rose-400 text-xl"></i>`;
+
+                    // Highlight correct option
+                    optionBtns[qData.ans].className = "w-full p-4 rounded-xl text-left font-bold text-sm md:text-base bg-indigo-950/80 border-2 border-amber-400 text-amber-200 flex items-center justify-between shadow-lg";
+
+                    // Mascot comment
+                    document.getElementById('mascotComment').textContent = "💥 앗! 헷갈렸구나! 빡쌤의 한 줄 해설을 꼭 체크해라!";
+                    document.getElementById('mascotStatusDot').className = "absolute -top-1 -right-1 w-4 h-4 bg-rose-500 rounded-full border-2 border-slate-900";
+
+                    this.showFeedback(false, qData.exp);
+                }
+            }
+
+            showFeedback(isCorrect, expText) {
+                const box = document.getElementById('feedbackBox');
+                const badge = document.getElementById('feedbackBadge');
+                const title = document.getElementById('feedbackTitle');
+                const text = document.getElementById('feedbackText');
+
+                box.classList.remove('hidden');
+
+                if (isCorrect) {
+                    box.className = "rounded-xl p-4 bg-emerald-950/40 border border-emerald-500/50 mt-4 transition-all duration-300";
+                    badge.className = "font-title text-xs px-2.5 py-0.5 rounded bg-emerald-500 text-slate-950";
+                    badge.textContent = "정답";
+                    title.className = "font-bold text-sm text-emerald-300";
+                    title.textContent = "빡쌤의 개념 칭찬";
+                } else {
+                    box.className = "rounded-xl p-4 bg-rose-950/40 border border-rose-500/50 mt-4 transition-all duration-300";
+                    badge.className = "font-title text-xs px-2.5 py-0.5 rounded bg-rose-500 text-white";
+                    badge.textContent = "오답";
+                    title.className = "font-bold text-sm text-rose-300";
+                    title.textContent = "빡쌤의 정밀 피드백";
+                }
+
+                text.textContent = expText;
+            }
+
+            nextQuestion() {
+                this.currentIndex++;
+                if (this.currentIndex >= this.currentQuestions.length) {
+                    this.finishQuiz();
+                } else {
+                    this.renderCurrentQuestion();
+                }
+            }
+
+            confirmQuitQuiz() {
+                if (confirm('정말로 퀴즈를 중단하고 메인으로 나갈 거냐? (진행 기록은 저장되지 않는다!)')) {
+                    this.stopTimer();
+                    this.goHome();
+                }
+            }
+
+            finishQuiz() {
+                this.stopTimer();
+                const totalQ = this.currentQuestions.length;
+                // Calculate percentage score
+                const finalScore = Math.round((this.correctCount / totalQ) * 100);
+                const finalTimeMs = this.elapsedMs;
+
+                // Update Leaderboard
+                const isRankUpdated = this.saveRecordToLeaderboard(this.currentUnitId, finalScore, finalTimeMs);
+
+                // UI Update Result
+                document.getElementById('viewQuiz').classList.add('hidden');
+                document.getElementById('viewResult').classList.remove('hidden');
+
+                document.getElementById('resScore').textContent = finalScore;
+                document.getElementById('resCorrect').textContent = this.correctCount;
+                document.getElementById('resTotal').textContent = totalQ;
+                document.getElementById('resTime').textContent = this.formatTime(finalTimeMs);
+                document.getElementById('resRankStatus').textContent = isRankUpdated ? "BEST!" : "기존 유지";
+
+                // Grade Title & Subtitle
+                const gradeTitle = document.getElementById('resultGradeTitle');
+                const gradeSub = document.getElementById('resultSubTitle');
+
+                if (finalScore === 100) {
+                    gradeTitle.textContent = "🔥 1등급 개념 마스터! 만점!";
+                    gradeSub.textContent = "빡쌤이 인정한다! 너는 시험장에서 낚일 리가 없다!";
+                    this.triggerConfetti();
+                    this.playSound('win');
+                } else if (finalScore >= 80) {
+                    gradeTitle.textContent = "👍 2등급 안정권! 우수함!";
+                    gradeSub.textContent = "살짝 헷갈린 문항만 오답 노트로 복습하자!";
+                    this.playSound('win');
+                } else if (finalScore >= 60) {
+                    gradeTitle.textContent = "⚠️ 3~4등급 재검토 필요!";
+                    gradeSub.textContent = "암기가 아직 불완전하다! 오답을 다시 정독해라!";
+                } else {
+                    gradeTitle.textContent = "🚨 빡쌤의 재시험 명령!";
+                    gradeSub.textContent = "개념 선지 암기가 턱없이 부족하다! 당장 다시 풀어봐!";
+                }
+
+                // Render Incorrect Questions Review
+                this.renderReviewList();
+                this.renderTopRankPreview();
+            }
+
+            saveRecordToLeaderboard(unitId, score, timeMs) {
+                const storageKey = 'ppak_leaderboard_data';
+                let raw = localStorage.getItem(storageKey);
+                let leaderboard = raw ? JSON.parse(raw) : {};
+
+                if (!leaderboard[unitId]) {
+                    leaderboard[unitId] = [];
+                }
+
+                const list = leaderboard[unitId];
+                const existingIdx = list.findIndex(item => item.name === this.studentName);
+
+                let isUpdated = false;
+
+                const newRecord = {
+                    name: this.studentName,
+                    score: score,
+                    timeMs: timeMs,
+                    date: new Date().toLocaleDateString('ko-KR')
+                };
+
+                if (existingIdx === -1) {
+                    // New user record
+                    list.push(newRecord);
+                    isUpdated = true;
+                } else {
+                    const old = list[existingIdx];
+                    // Rule: Higher score first, or if score same, smaller time
+                    if (score > old.score || (score === old.score && timeMs < old.timeMs)) {
+                        list[existingIdx] = newRecord;
+                        isUpdated = true;
+                    }
+                }
+
+                // Sort list: higher score first, lower time second
+                list.sort((a, b) => {
+                    if (b.score !== a.score) return b.score - a.score;
+                    return a.timeMs - b.timeMs;
+                });
+
+                leaderboard[unitId] = list;
+                localStorage.setItem(storageKey, JSON.stringify(leaderboard));
+
+                return isUpdated;
+            }
+
+            renderReviewList() {
+                const container = document.getElementById('reviewContainer');
+                const list = document.getElementById('reviewList');
+                list.innerHTML = '';
+
+                const wrongItems = this.userAnswers.filter(a => !a.isCorrect);
+
+                if (wrongItems.length === 0) {
+                    container.classList.add('hidden');
+                    return;
+                }
+
+                container.classList.remove('hidden');
+
+                wrongItems.forEach((item, idx) => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-900/90 p-4 rounded-xl border border-rose-500/30 text-xs md:text-sm space-y-2";
+                    card.innerHTML = `
+                        <div class="font-bold text-rose-300">
+                            Q${idx + 1}. ${item.q}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300 pt-1">
+                            <div class="bg-rose-950/60 p-2 rounded border border-rose-500/40">
+                                ❌ 내가 선택한 오답: <strong class="text-rose-200">${item.opts[item.userAns]}</strong>
+                            </div>
+                            <div class="bg-emerald-950/60 p-2 rounded border border-emerald-500/40">
+                                ⭕ 빡쌤의 진짜 정답: <strong class="text-emerald-300">${item.opts[item.correctAns]}</strong>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 bg-slate-800/80 p-2.5 rounded italic">
+                            💡 빡쌤 팁: ${item.exp}
+                        </p>
+                    `;
+                    list.appendChild(card);
+                });
+            }
+
+            renderTopRankPreview() {
+                const previewList = document.getElementById('topRankPreviewList');
+                previewList.innerHTML = '';
+
+                const raw = localStorage.getItem('ppak_leaderboard_data');
+                if (!raw) {
+                    previewList.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center">아직 등록된 랭킹 기록이 없어! 첫 번째 주인공이 되어라!</div>`;
+                    return;
+                }
+
+                const leaderboard = JSON.parse(raw);
+                let allRecords = [];
+
+                Object.keys(leaderboard).forEach(uKey => {
+                    const unitTitle = QUIZ_DATABASE[uKey]?.title || uKey;
+                    leaderboard[uKey].forEach(rec => {
+                        allRecords.push({
+                            ...rec,
+                            unitTitle: unitTitle
+                        });
+                    });
+                });
+
+                allRecords.sort((a, b) => {
+                    if (b.score !== a.score) return b.score - a.score;
+                    return a.timeMs - b.timeMs;
+                });
+
+                const top3 = allRecords.slice(0, 3);
+
+                if (top3.length === 0) {
+                    previewList.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center">아직 등록된 랭킹 기록이 없어! 첫 번째 주인공이 되어라!</div>`;
+                    return;
+                }
+
+                top3.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    const rankMedals = ['🥇', '🥈', '🥉'];
+                    row.className = "flex justify-between items-center bg-slate-900/60 px-4 py-2.5 rounded-xl border border-slate-800 text-xs md:text-sm";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="text-lg">${rankMedals[idx] || idx + 1}</span>
+                            <div>
+                                <span class="font-bold text-white">${item.name}</span>
+                                <span class="text-[10px] text-indigo-300 block">${item.unitTitle}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-title text-amber-400 text-base">${item.score}점</span>
+                            <span class="text-[11px] text-slate-400 block font-mono">${this.formatTime(item.timeMs)}</span>
+                        </div>
+                    `;
+                    previewList.appendChild(row);
+                });
+            }
+
+            showLeaderboardModal() {
+                const modal = document.getElementById('leaderboardModal');
+                const tabs = document.getElementById('leaderboardTabs');
+                tabs.innerHTML = '';
+
+                modal.classList.remove('hidden');
+
+                // Render Unit Tabs
+                Object.keys(QUIZ_DATABASE).forEach((uKey, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border ${idx === 0 ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'}`;
+                    btn.textContent = QUIZ_DATABASE[uKey].title.split(':')[0];
+                    btn.onclick = (e) => {
+                        Array.from(tabs.children).forEach(c => c.className = 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border bg-slate-800 text-slate-400 border-slate-700 hover:text-white');
+                        e.target.className = 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border bg-indigo-600 text-white border-indigo-400';
+                        this.renderModalLeaderboardTable(uKey);
+                    };
+                    tabs.appendChild(btn);
+                });
+
+                this.renderModalLeaderboardTable('u1');
+            }
+
+            renderModalLeaderboardTable(unitId) {
+                const tbody = document.getElementById('leaderboardTableBody');
+                tbody.innerHTML = '';
+
+                const raw = localStorage.getItem('ppak_leaderboard_data');
+                if (!raw) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">등록된 랭킹 기록이 없습니다.</td></tr>`;
+                    return;
+                }
+
+                const leaderboard = JSON.parse(raw);
+                const list = leaderboard[unitId] || [];
+
+                if (list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">이 소단원의 첫 도전자가 되어보세요!</td></tr>`;
+                    return;
+                }
+
+                list.forEach((item, idx) => {
+                    const isMe = item.name === this.studentName;
+                    const tr = document.createElement('tr');
+                    tr.className = `hover:bg-slate-800/40 transition ${isMe ? 'bg-indigo-950/60 font-bold border-l-4 border-amber-400' : ''}`;
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 font-title text-amber-400">${idx + 1}위</td>
+                        <td class="py-2.5 px-3 ${isMe ? 'text-amber-300' : 'text-slate-200'}">${item.name} ${isMe ? '(나)' : ''}</td>
+                        <td class="py-2.5 px-3 font-title text-emerald-400">${item.score}점</td>
+                        <td class="py-2.5 px-3 font-mono text-xs text-indigo-200">${this.formatTime(item.timeMs)}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-400">${item.date || '-'}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            closeLeaderboardModal() {
+                document.getElementById('leaderboardModal').classList.add('hidden');
+            }
+
+            retryCurrentQuiz() {
+                if (this.currentUnitId) {
+                    this.startQuiz(this.currentUnitId);
+                }
+            }
+
+            goHome() {
+                this.stopTimer();
+                document.getElementById('viewQuiz').classList.add('hidden');
+                document.getElementById('viewResult').classList.add('hidden');
+                document.getElementById('viewHome').classList.remove('hidden');
+                this.renderTopRankPreview();
+            }
+
+            triggerConfetti() {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 100,
+                        spread: 70,
+                        origin: { y: 0.6 }
+                    });
+                }
+            }
+
+            playSound(type) {
+                if (!this.soundEnabled) return;
+                try {
+                    if (!this.audioCtx) {
+                        this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (this.audioCtx.state === 'suspended') {
+                        this.audioCtx.resume();
+                    }
+
+                    const ctx = this.audioCtx;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    const now = ctx.currentTime;
+
+                    if (type === 'correct') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(523.25, now); // C5
+                        osc.frequency.exponentialRampToValueAtTime(880, now + 0.15); // A5
+                        gain.gain.setValueAtTime(0.3, now);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                        osc.start(now);
+                        osc.stop(now + 0.3);
+                    } else if (type === 'wrong') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(220, now);
+                        osc.frequency.exponentialRampToValueAtTime(110, now + 0.2);
+                        gain.gain.setValueAtTime(0.3, now);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                        osc.start(now);
+                        osc.stop(now + 0.25);
+                    } else if (type === 'click') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(400, now);
+                        gain.gain.setValueAtTime(0.1, now);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                        osc.start(now);
+                        osc.stop(now + 0.05);
+                    } else if (type === 'win') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(440, now);
+                        osc.frequency.exponentialRampToValueAtTime(880, now + 0.4);
+                        gain.gain.setValueAtTime(0.3, now);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                        osc.start(now);
+                        osc.stop(now + 0.5);
+                    }
+                } catch (e) {
+                    // Ignore audio restrictions
+                }
+            }
+
+            toggleSound() {
+                this.soundEnabled = !this.soundEnabled;
+                const btn = document.getElementById('soundToggleBtn');
+                btn.innerHTML = this.soundEnabled ? `<i class="fas fa-volume-up text-lg"></i>` : `<i class="fas fa-volume-mute text-lg text-slate-500"></i>`;
+            }
+        }
+
+        // Initialize App on Window Load
+        let app;
+        window.addEventListener('load', () => {
+            app = new ScienceQuizApp();
+        });
+    </script>
+</body>
+</html>
